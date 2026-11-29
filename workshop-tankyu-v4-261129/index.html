@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>探究ワーク　スライド</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* =============================================================
+   色と文字
+   POOLOのビジュアル方針（261115・261118）に合わせる：
+   平らな青い面、白いふちの写真と水彩の女性、題は明朝、
+   番号は題と同じ明朝の1文字。線や点の飾りは置かない。
+   ============================================================= */
+:root {
+  --blue: #189BBC;
+  --blue-deep: #127E9A;
+  --ink: #173A43;        /* 文字の基本色（濃い青みの黒） */
+  --ink-soft: #3B5560;
+  --ink-mute: #7A8D94;
+  --paper: #FFFFFF;
+  --paper-off: #F6F8F8;
+  --mincho: 'Shippori Mincho B1', 'Hiragino Mincho ProN', serif;
+  --gothic: 'Noto Sans JP', 'Hiragino Sans', sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: var(--gothic);
+  color: var(--ink);
+  background: #E9EDEE;
+  line-height: 1.7;
+  letter-spacing: .03em;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ===== スライドの枠（1280×720） ===== */
+.slide {
+  width: 1280px;
+  height: 720px;
+  margin: 24px auto;
+  background: var(--paper);
+  position: relative;
+  overflow: hidden;
+}
+.hd {
+  position: absolute; top: 26px; left: 56px; right: 56px;
+  display: flex; justify-content: space-between; align-items: baseline;
+  font-size: 13px; color: var(--ink-mute); z-index: 5;
+}
+.hd .brand { font-weight: 700; letter-spacing: .16em; color: var(--ink); font-size: 14px; }
+.ft {
+  position: absolute; bottom: 22px; left: 56px; right: 56px;
+  display: flex; justify-content: space-between;
+  font-size: 12px; color: var(--ink-mute); z-index: 5;
+}
+.on-blue .hd, .on-blue .ft, .on-blue .hd .brand { color: rgba(255,255,255,.78); }
+
+/* ===== 文字 ===== */
+.num {
+  font-family: var(--mincho); font-weight: 700;
+  color: var(--blue); line-height: 1;
+}
+.title {
+  font-family: var(--mincho); font-weight: 700;
+  font-size: 40px; line-height: 1.5; letter-spacing: .04em; color: var(--ink);
+}
+.lead { font-size: 19px; line-height: 1.9; color: var(--ink-soft); }
+.time { font-size: 15px; color: var(--blue-deep); font-weight: 500; }
+
+/* ===== ワークの手順 ===== */
+.steps { list-style: none; }
+.steps li {
+  display: grid; grid-template-columns: 120px 1fr; gap: 18px;
+  padding: 16px 0;
+  border-top: 1px solid #E3E8E9;
+}
+.steps li:last-child { border-bottom: 1px solid #E3E8E9; }
+.steps .who { font-weight: 700; font-size: 16px; color: var(--blue-deep); }
+.steps .what { font-size: 17px; line-height: 1.75; color: var(--ink); }
+.steps .what b { font-weight: 700; }
+
+/* ===== 写真（白いふち・少し傾ける・後ろに平らな青） ===== */
+.photo-wrap { position: absolute; }
+.photo-wrap .plane {
+  position: absolute; background: var(--blue);
+  transform: rotate(-3deg);
+}
+.photo-wrap img {
+  position: relative; display: block; width: 100%;
+  border: 10px solid #fff;
+  box-shadow: 0 2px 0 rgba(0,0,0,.04);
+  transform: rotate(1.5deg);
+}
+
+/* ===== 1 表紙 ===== */
+.cover .cover-img {
+  position: absolute; top: 0; right: 0; width: 50%; height: 100%;
+  object-fit: cover; object-position: 100% center;
+}
+.cover .cover-text {
+  position: absolute; top: 0; left: 0; width: 50%; height: 100%;
+  background: var(--paper);
+  padding: 0 56px;
+  display: flex; flex-direction: column; justify-content: center;
+}
+.cover .kicker { font-size: 16px; color: var(--blue-deep); font-weight: 700; letter-spacing: .1em; margin-bottom: 22px; }
+.cover h1 { font-family: var(--mincho); font-weight: 800; font-size: 42px; line-height: 1.45; letter-spacing: .04em; }
+.cover .sub { margin-top: 26px; font-size: 18px; color: var(--ink-soft); line-height: 1.8; }
+
+/* ===== 2 今日やりたいこと ===== */
+.purpose .body { position: absolute; top: 96px; left: 56px; right: 56px; }
+.purpose .lead { max-width: 900px; margin-top: 18px; }
+.purpose .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 52px; }
+.purpose .three .num { font-size: 48px; }
+.purpose .three h3 { font-family: var(--mincho); font-weight: 700; font-size: 23px; line-height: 1.55; margin-top: 14px; }
+.purpose .three p { font-size: 16px; line-height: 1.85; color: var(--ink-soft); margin-top: 10px; }
+
+/* ===== 3 今日の流れ ===== */
+.flow .body { position: absolute; top: 96px; left: 56px; right: 56px; }
+.flow .rows { margin-top: 56px; display: grid; grid-template-columns: repeat(8, 1fr); gap: 0; }
+.flow .col { padding: 18px 14px 18px 0; border-top: 3px solid #E3E8E9; }
+.flow .col.hl { border-top-color: var(--blue); }
+.flow .col .num { font-size: 42px; }
+.flow .col h4 { font-family: var(--mincho); font-size: 21px; font-weight: 700; margin-top: 12px; line-height: 1.5; }
+.flow .col .min { font-size: 14px; color: var(--blue-deep); font-weight: 700; margin-top: 6px; }
+.flow .col p { font-size: 15px; color: var(--ink-soft); line-height: 1.7; margin-top: 8px; }
+.flow .note { margin-top: 44px; font-size: 17px; color: var(--ink-soft); }
+
+/* ===== ワークのスライド（左に文、右に絵） ===== */
+.work .left { position: absolute; top: 92px; left: 56px; width: 600px; }
+.work .head { display: flex; align-items: flex-start; gap: 22px; }
+.work .head .num { font-size: 84px; margin-top: -6px; }
+.work .head .title { font-size: 34px; }
+.work .lead { margin: 14px 0 22px; font-size: 17px; }
+.work .form {
+  font-family: var(--mincho); font-weight: 700; font-size: 22px; line-height: 1.6;
+  color: var(--blue-deep); margin: 4px 0 20px;
+}
+
+/* ワーク1：右に青い面、4行 */
+.w1 .right {
+  position: absolute; top: 0; right: 0; width: 520px; height: 100%;
+  background: var(--blue); color: #fff;
+  padding: 0 56px; display: flex; flex-direction: column; justify-content: center;
+}
+.w1 .right .label { font-size: 15px; opacity: .85; margin-bottom: 14px; }
+.w1 .right p {
+  font-family: var(--mincho); font-weight: 700; font-size: 26px;
+  padding: 20px 0; border-bottom: 1px solid rgba(255,255,255,.35);
+}
+.w1 .right p span { opacity: .55; font-weight: 500; }
+
+/* ===== 問い（青い面） ===== */
+.question { background: var(--blue); color: #fff; }
+.question .body { position: absolute; top: 0; bottom: 0; left: 96px; right: 96px; display: flex; flex-direction: column; justify-content: center; }
+.question .q { font-family: var(--mincho); font-weight: 700; font-size: 54px; line-height: 1.55; letter-spacing: .04em; }
+.question .qs { margin-top: 34px; font-size: 19px; line-height: 1.9; opacity: .92; max-width: 1000px; }
+.question .woman { position: absolute; right: 40px; bottom: 0; height: 520px; }
+
+/* ===== 中扉 ===== */
+.divider .body { position: absolute; top: 0; bottom: 0; left: 96px; width: 560px; display: flex; flex-direction: column; justify-content: center; }
+.divider .title { font-size: 46px; }
+.divider .lead { margin-top: 24px; }
+.divider .plane { position: absolute; top: 0; right: 0; width: 440px; height: 100%; background: var(--blue); }
+.divider .woman { position: absolute; right: 60px; bottom: 0; height: 600px; }
+
+/* ===== 定義 ===== */
+.define .term {
+  position: absolute; top: 0; left: 0; width: 360px; height: 100%;
+  background: var(--paper-off);
+  display: flex; flex-direction: column; justify-content: center; padding-left: 56px;
+}
+.define .term .small { font-size: 15px; color: var(--ink-mute); margin-bottom: 14px; }
+.define .term .word { font-family: var(--mincho); font-weight: 800; font-size: 76px; line-height: 1.2; color: var(--blue); }
+.define .term .word small { display: block; font-size: 26px; margin-top: 12px; color: var(--ink); font-weight: 700; }
+.define .body { position: absolute; top: 0; bottom: 0; left: 430px; right: 80px; display: flex; flex-direction: column; justify-content: center; }
+.define .def { font-family: var(--mincho); font-weight: 700; font-size: 33px; line-height: 1.75; letter-spacing: .03em; }
+.define .def em { font-style: normal; color: var(--blue-deep); }
+.define .note { margin-top: 30px; font-size: 17px; line-height: 1.9; color: var(--ink-soft); }
+.define .compare { margin-top: 26px; font-size: 15px; color: var(--blue-deep); font-weight: 700; }
+
+/* ===== 1周の図 ===== */
+.cycle .body { position: absolute; top: 92px; left: 56px; right: 56px; }
+.cycle .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; margin-top: 30px; }
+.cycle .card img { width: 100%; display: block; border: 6px solid #fff; outline: 1px solid #E3E8E9; }
+.cycle .card .step { font-family: var(--mincho); font-weight: 700; font-size: 26px; margin-top: 14px; }
+.cycle .card .work { font-size: 14px; font-weight: 700; color: var(--blue-deep); margin-top: 4px; }
+.cycle .card p { font-size: 15px; color: var(--ink-soft); margin-top: 4px; line-height: 1.7; }
+.cycle .after { margin-top: 26px; font-size: 17px; line-height: 1.85; color: var(--ink); }
+
+/* ===== 発表用の表示（F キーで切り替え） ===== */
+body.present { background: #111; overflow: hidden; }
+body.present .slide { display: none; margin: 0; position: absolute; top: 50%; left: 50%; transform-origin: center; }
+body.present .slide.on { display: block; }
+.helper {
+  position: fixed; right: 16px; bottom: 14px; font-size: 12px; color: #6B7C82;
+  background: rgba(255,255,255,.9); padding: 6px 10px; border-radius: 4px;
+}
+body.present .helper { display: none; }
+
+@media print {
+  @page { size: 1280px 720px; margin: 0; }
+  body { background: #fff; }
+  .slide { margin: 0; page-break-after: always; }
+  .helper { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- ========== P1 表紙 ========== -->
+<section class="slide cover">
+  <img class="cover-img" src="images/kv-tankyu.jpg" alt="">
+  <div class="cover-text">
+    <p class="kicker">POOLO　探究ワーク</p>
+    <h1>旅・問い・創る・探究を、<br>自分の言葉で書いてみる</h1>
+    <p class="sub">書いて、仲間と話して、<br>最後に書き換える120分</p>
+  </div>
+</section>
+
+<!-- ========== P2 今日やりたいこと ========== -->
+<section class="slide purpose">
+  <div class="hd"><span>今日やりたいこと</span><span class="brand">POOLO</span></div>
+  <div class="body">
+    <h2 class="title">4つの言葉を、自分の経験から考えて、<br>自分の言葉で言えるようにしたい</h2>
+    <p class="lead">資料「あたらしい旅の学校POOLOの探究」には、旅・問い・創る・探究の考え方を書きました。今日はそれを先に話さず、みなさんの経験から書いてもらうところから始めます。持ち帰ってほしいのは、次の3つです。</p>
+    <div class="three">
+      <div>
+        <p class="num">1</p>
+        <h3>仲間の一言で、書き換えた問い</h3>
+        <p>自分の経験から問いを1つ立てて、4人で話して、1語でも書き換えるところまでやってみます。</p>
+      </div>
+      <div>
+        <p class="num">2</p>
+        <h3>来月、誰かと試すこと</h3>
+        <p>書き換えた問いを確かめるために、半日でできることを1つ、誰と・いつやるかまで決めて帰ります。</p>
+      </div>
+      <div>
+        <p class="num">3</p>
+        <h3>最初の4行と、最後の4行</h3>
+        <p>はじめに書いた言葉と、終わりに書き直した言葉を並べて、自分の言葉がどう変わったかを見ます。</p>
+      </div>
+    </div>
+  </div>
+  <div class="ft"><span>あたらしい旅の学校POOLOの探究</span><span>2 / 16</span></div>
+</section>
+
+<!-- ========== P3 今日の流れ ========== -->
+<section class="slide flow">
+  <div class="hd"><span>今日の流れ</span><span class="brand">POOLO</span></div>
+  <div class="body">
+    <h2 class="title">資料の話は、後半の15分だけにします</h2>
+    <div class="rows">
+      <div class="col"><p class="num">0</p><h4>はじめに</h4><p class="min">5分</p><p>今日の進め方</p></div>
+      <div class="col"><p class="num">1</p><h4>いまの言葉</h4><p class="min">10分</p><p>4つの言葉を1行ずつ書く</p></div>
+      <div class="col"><p class="num">2</p><h4>旅</h4><p class="min">20分</p><p>心が動いた場面を話す</p></div>
+      <div class="col"><p class="num">3</p><h4>問い</h4><p class="min">20分</p><p>場面を問いにして書き換える</p></div>
+      <div class="col"><p class="num">4</p><h4>創る</h4><p class="min">20分</p><p>誰かと試すことを決める</p></div>
+      <div class="col hl"><p class="num">5</p><h4>資料の言葉</h4><p class="min">15分</p><p>みっちーが定義を話す</p></div>
+      <div class="col"><p class="num">6</p><h4>書き換える</h4><p class="min">15分</p><p>最初の4行を書き直す</p></div>
+      <div class="col"><p class="num">7</p><h4>おわりに</h4><p class="min">15分</p><p>変わった1行を読み合う</p></div>
+    </div>
+    <p class="note">話すときは4人1組。書くのは、配ったスプレッドシートの「ワークシート」タブです。</p>
+  </div>
+  <div class="ft"><span>あたらしい旅の学校POOLOの探究</span><span>3 / 16</span></div>
+</section>
+
+<!-- ========== P4 ワーク1 ========== -->
+<section class="slide work w1">
+  <div class="hd"><span>ワーク1　いまの言葉</span></div>
+  <div class="left">
+    <div class="head"><p class="num">1</p><h2 class="title">いまの自分の言葉で、<br>4つを1行ずつ書く</h2></div>
+    <p class="lead">まだ資料は見ずに、思いついた言葉をそのまま書いてください。うまく書けなくて大丈夫です。この4行は、最後にもう一度使います。</p>
+    <ul class="steps">
+      <li><span class="who">ひとり 10分</span><span class="what">ワークシートの1に、右の4行を書く。番号は<b>v1.0</b>とします</span></li>
+    </ul>
+  </div>
+  <div class="right">
+    <p class="label">ワークシート 1</p>
+    <p>私にとって、旅とは<span>＿＿＿</span></p>
+    <p>私にとって、問いとは<span>＿＿＿</span></p>
+    <p>私にとって、創るとは<span>＿＿＿</span></p>
+    <p>私にとって、探究とは<span>＿＿＿</span></p>
+  </div>
+  <div class="ft"><span></span><span>4 / 16</span></div>
+</section>
+
+<!-- ========== P5 問いかけ（旅） ========== -->
+<section class="slide question on-blue">
+  <div class="hd"><span>ワーク2　旅</span><span class="brand">POOLO</span></div>
+  <div class="body">
+    <p class="q">最近、心が動いた場面は<br>いつ、どこでしたか？</p>
+    <p class="qs">遠くへの旅でなくても大丈夫です。うれしかった、引っかかった、なぜか覚えている、のどれでも。</p>
+  </div>
+  <div class="ft"><span></span><span>5 / 16</span></div>
+</section>
+
+<!-- ========== P6 ワーク2 ========== -->
+<section class="slide work">
+  <div class="hd"><span>ワーク2　旅</span><span class="brand">POOLO</span></div>
+  <div class="left">
+    <div class="head"><p class="num">2</p><h2 class="title">心が動いた場面を書いて、<br>4人で話す</h2></div>
+    <p class="lead">いつ・どこで・誰といたかを書くと、話すときに場面が伝わりやすくなります。</p>
+    <ul class="steps">
+      <li><span class="who">ひとり 5分</span><span class="what">いつ・どこで・誰といたか、そのとき何をしていたかを書く</span></li>
+      <li><span class="who">4人 12分</span><span class="what">1人3分で話す。聞く人は<b>「そのとき、どこで足を止めたの？」</b>か<b>「いつもと違ったのは何？」</b>を1つだけ聞く</span></li>
+      <li><span class="who">全体 3分</span><span class="what">話してみて「これも旅だな」と思ったことを、何人かに聞きます</span></li>
+    </ul>
+  </div>
+  <div class="photo-wrap" style="top:150px; right:40px; width:560px;">
+    <img src="images/c-tabi.jpg" alt="旅先で写真を撮る人と、地図を持つ旅する女性の絵">
+  </div>
+  <div class="ft"><span></span><span>6 / 16</span></div>
+</section>
+
+<!-- ========== P7 ワーク3 ========== -->
+<section class="slide work">
+  <div class="hd"><span>ワーク3　問い</span><span class="brand">POOLO</span></div>
+  <div class="left">
+    <div class="head"><p class="num">3</p><h2 class="title">場面を問いの形にして、<br>仲間の一言で書き換える</h2></div>
+    <p class="lead">ワーク2の場面を、次の形に入れてみてください。</p>
+    <p class="form">なぜ私は、［いつ・どこで・誰といたとき］に、<br>［どう反応する］のか</p>
+    <ul class="steps">
+      <li><span class="who">ひとり 7分</span><span class="what">上の形で問いを書く（v1.0）</span></li>
+      <li><span class="who">4人 10分</span><span class="what">1人が問いを話し、ほかの3人は<b>「私なら、どんなときにそう感じるか」</b>を1人1分で返す</span></li>
+      <li><span class="who">ひとり 3分</span><span class="what">返ってきた一言で、1語でも書き換える。誰のどの一言かもメモ（v1.1）</span></li>
+    </ul>
+  </div>
+  <div class="photo-wrap" style="top:150px; right:40px; width:560px;">
+    <img src="images/c-toi.jpg" alt="ノートを開いて話す人と、旅する女性の絵">
+  </div>
+  <div class="ft"><span></span><span>7 / 16</span></div>
+</section>
+
+<!-- ========== P8 ワーク4 ========== -->
+<section class="slide work">
+  <div class="hd"><span>ワーク4　創る</span><span class="brand">POOLO</span></div>
+  <div class="left">
+    <div class="head"><p class="num">4</p><h2 class="title">書き換えた問いで、<br>来月試すことを決める</h2></div>
+    <p class="lead">大きな企画にしなくて大丈夫です。半日でできる大きさで、誰か1人と一緒にやることを考えます。</p>
+    <ul class="steps">
+      <li><span class="who">4人 15分</span><span class="what">1人ずつ順番に、ほかの3人と一緒に「この問いを確かめるために、誰と何を試せるか」を考える</span></li>
+      <li><span class="who">ひとり 5分</span><span class="what">誰と・何を・いつやるかを書く。試したあと、誰に話すかも書く</span></li>
+    </ul>
+  </div>
+  <div class="photo-wrap" style="top:150px; right:40px; width:560px;">
+    <img src="images/c-kyoso.jpg" alt="ノートパソコンを囲んで笑う2人と、旅する女性の絵">
+  </div>
+  <div class="ft"><span></span><span>8 / 16</span></div>
+</section>
+
+<!-- ========== P9 中扉 ========== -->
+<section class="slide divider">
+  <div class="hd"><span>資料の言葉</span></div>
+  <div class="body">
+    <h2 class="title">ここから、資料の言葉と<br>並べてみます</h2>
+    <p class="lead">ワーク1で書いた4行を手元に置いて聞いてください。同じだと思ったところ、違うと思ったところは、ワークシートの5にメモしておきましょう。</p>
+  </div>
+  <div class="plane"></div>
+  <img class="woman" src="images/woman-notebook.png" alt="ノートを持つ旅する女性の絵">
+  <div class="ft"><span></span><span>9 / 16</span></div>
+</section>
+
+<!-- ========== P10 定義 旅 ========== -->
+<section class="slide define">
+  <div class="term"><p class="small">資料の言葉 1</p><p class="word">旅</p></div>
+  <div class="body">
+    <p class="def">いつもの暮らしの外に出かけ、<br>いつもの当たり前が通じない場所で、<br>誰かの暮らしに触れて<br><em>心が動く経験</em>をすること。</p>
+    <p class="note">自分で決める場面がある、当たり前が通じない場面がある、心が動いたことを覚えておく。この3つがそろえば、近所の行ったことのない店に入ることも旅と呼んでいます。</p>
+    <p class="compare">資料3章「POOLOは、旅をどう捉えているか」</p>
+  </div>
+  <div class="ft"><span></span><span>10 / 16</span></div>
+</section>
+
+<!-- ========== P11 定義 問い ========== -->
+<section class="slide define">
+  <div class="term"><p class="small">資料の言葉 2</p><p class="word">問い</p></div>
+  <div class="body">
+    <p class="def">一言では答えが出ない文で、<br><em>「私」と場面が入っている</em>もの。</p>
+    <p class="note">はじめは「なぜ私は、［いつ・どこで・誰といたとき］に、［どう反応する］のか」の形で立てます。周を重ねると、「［大事にしたいこと］を、私は［どこで・誰と］どうつくれるのか」の形に書き換えていきます。</p>
+    <p class="compare">資料編「4つのステップで共通して使う言葉」</p>
+  </div>
+  <div class="ft"><span></span><span>11 / 16</span></div>
+</section>
+
+<!-- ========== P12 定義 創る ========== -->
+<section class="slide define">
+  <div class="term"><p class="small">資料の言葉 3</p><p class="word">創る<small>（共創）</small></p></div>
+  <div class="body">
+    <p class="def">問いを持って人と一緒にやってみて、<br>分かったことを<br><em>その人と分かち合う</em>こと。</p>
+    <p class="note">気になる人に30分話を聞きに行くことも、共創に入ります。ひとりで試すことや、完成させることだけが目的の大きな企画は、資料では共創に入れていません。</p>
+    <p class="compare">資料編「4つのステップの定義」「そのステップに入るもの、入らないもの」</p>
+  </div>
+  <div class="ft"><span></span><span>12 / 16</span></div>
+</section>
+
+<!-- ========== P13 定義 探究 ========== -->
+<section class="slide define">
+  <div class="term"><p class="small">資料の言葉 4</p><p class="word">探究</p></div>
+  <div class="body">
+    <p class="def">心が動く問いを自分で立て、<br>仲間と分かち合いながら、<br><em>自分で決めて動きつづける</em>こと。</p>
+    <p class="note">POOLOの8ヶ月では、旅・自問・対話・共創の4つを1周として、3周くり返します。最初の問いに、卒業までに答えが出るとは限りません。</p>
+    <p class="compare">資料5章、資料編「POOLOの探究サマリー」</p>
+  </div>
+  <div class="ft"><span></span><span>13 / 16</span></div>
+</section>
+
+<!-- ========== P14 今日の1周 ========== -->
+<section class="slide cycle">
+  <div class="hd"><span>今日やったこと</span><span class="brand">POOLO</span></div>
+  <div class="body">
+    <h2 class="title">ワーク2〜4は、POOLOの1周と同じ順番でした</h2>
+    <div class="cards">
+      <div class="card"><img src="images/c-tabi.jpg" alt=""><p class="step">旅</p><p class="work">ワーク2</p><p>心が動いた場面を書く</p></div>
+      <div class="card"><img src="images/c-toi.jpg" alt=""><p class="step">自問</p><p class="work">ワーク3の前半</p><p>場面を問いの形にする</p></div>
+      <div class="card"><img src="images/c-taiwa.jpg" alt=""><p class="step">対話</p><p class="work">ワーク3の後半</p><p>仲間の一言で書き換える</p></div>
+      <div class="card"><img src="images/c-kyoso.jpg" alt=""><p class="step">共創</p><p class="work">ワーク4</p><p>誰かと試すことを決める</p></div>
+    </div>
+    <p class="after">ワーク4で決めたことは、まだやっていません。来月それを試して、誰かに話すと、今日の1周が終わります。試したことが、次の旅になります。</p>
+  </div>
+  <div class="ft"><span>資料5章「探究の全体図」</span><span>14 / 16</span></div>
+</section>
+
+<!-- ========== P15 ワーク6 ========== -->
+<section class="slide work w1">
+  <div class="hd"><span>ワーク6　書き換える</span></div>
+  <div class="left">
+    <div class="head"><p class="num">6</p><h2 class="title">最初に書いた4行を、<br>いまの言葉で書き直す</h2></div>
+    <p class="lead">資料の言葉を写さずに、今日話したことから書いてください。変わらなかった行があっても大丈夫です。</p>
+    <ul class="steps">
+      <li><span class="who">ひとり 5分</span><span class="what">4行を書き直す（v1.1）。終わったら「みんなの4行」タブに1行で写す</span></li>
+      <li><span class="who">4人 10分</span><span class="what">1人2分で、<b>いちばん変わった1行</b>と<b>変わらなかった1行</b>を話す</span></li>
+    </ul>
+  </div>
+  <div class="right">
+    <p class="label">ワークシート 6</p>
+    <p>私にとって、旅とは<span>＿＿＿</span></p>
+    <p>私にとって、問いとは<span>＿＿＿</span></p>
+    <p>私にとって、創るとは<span>＿＿＿</span></p>
+    <p>私にとって、探究とは<span>＿＿＿</span></p>
+  </div>
+  <div class="ft"><span></span><span>15 / 16</span></div>
+</section>
+
+<!-- ========== P16 おわりの問い ========== -->
+<section class="slide question on-blue">
+  <div class="hd"><span>おわりに</span><span class="brand">POOLO</span></div>
+  <div class="body">
+    <p class="q">最後に、時間を忘れて<br>誰かと話したのはいつですか？</p>
+    <p class="qs">ワーク4で決めた「試すこと」を、期のSlackに書いてから終わりにしましょう。<br>来月、試してみた話を聞かせてください。</p>
+  </div>
+  <div class="ft"><span>資料「おわりに」Q1</span><span>16 / 16</span></div>
+</section>
+
+<p class="helper">F キーで発表用の表示（← → で移動、Esc で戻る）</p>
+
+<script>
+(function () {
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var i = 0;
+  function fit() {
+    var k = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+    slides.forEach(function (s) {
+      s.style.transform = document.body.classList.contains('present')
+        ? 'translate(-50%, -50%) scale(' + k + ')' : '';
+    });
+  }
+  function show(n) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach(function (s, k) { s.classList.toggle('on', k === i); });
+  }
+  document.addEventListener('keydown', function (e) {
+    var on = document.body.classList.contains('present');
+    if (e.key === 'f' || e.key === 'F') { document.body.classList.toggle('present'); show(i); fit(); return; }
+    if (!on) return;
+    if (e.key === 'Escape') { document.body.classList.remove('present'); fit(); return; }
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); show(i + 1); }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); show(i - 1); }
+  });
+  document.addEventListener('click', function () {
+    if (document.body.classList.contains('present')) show(i + 1);
+  });
+  window.addEventListener('resize', fit);
+})();
+</script>
+</body>
+</html>
