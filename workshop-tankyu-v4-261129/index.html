@@ -82,7 +82,7 @@ body{font-family:var(--gothic);color:var(--ink);background:#E9EDEE;line-height:1
 .flow .head{position:absolute;left:64px;top:60px}
 .flow .stag{font-size:72px;color:var(--blue)}
 .flow .title{font-size:46px;margin-top:26px}
-.flow .row{position:absolute;left:64px;right:40px;top:300px;display:grid;grid-template-columns:repeat(8,1fr)}
+.flow .row{position:absolute;left:64px;right:40px;top:300px;display:grid;grid-template-columns:repeat(7,1fr)}
 .flow .c .n{font-family:var(--mincho);font-weight:700;font-size:100px;line-height:1;color:var(--blue)}
 .flow .c .w{font-family:var(--mincho);font-weight:700;font-size:23px;margin-top:14px;white-space:nowrap}
 .flow .c .m{font-size:17px;font-weight:700;color:var(--deep);margin-top:4px}
@@ -142,16 +142,18 @@ body{font-family:var(--gothic);color:var(--ink);background:#E9EDEE;line-height:1
 .def .body p em{font-style:normal;color:var(--deep)}
 .def .body small{margin-top:30px;font-size:17px;color:var(--mute)}
 
-/* ===== 14 今日の1周 ===== */
+.def.ask .body p{font-size:48px;line-height:1.6}
+
+/* ===== POOLOの8ヶ月 ===== */
 .cycle .head{position:absolute;left:64px;top:52px}
 .cycle .stag{font-size:64px;color:var(--blue)}
 .cycle .title{font-size:42px;margin-top:44px}
-.cycle .plane{left:-60px;right:-60px;top:262px;height:230px;transform:rotate(-2deg)}
+.cycle .plane{left:-60px;right:-60px;top:258px;height:170px;transform:rotate(-2deg)}
 .cycle .row{position:absolute;left:52px;right:52px;top:250px;display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
 .cycle .card img{width:100%;display:block;border:10px solid #fff}
 .cycle .card:nth-child(odd) img{transform:rotate(-2deg)}
 .cycle .card:nth-child(even) img{transform:rotate(2deg) translateY(10px)}
-.cycle .card .w{font-family:var(--mincho);font-weight:700;font-size:34px;margin-top:34px;line-height:1.2}
+.cycle .card .w{font-family:var(--mincho);font-weight:700;font-size:38px;margin-top:56px;line-height:1.2}
 .cycle .card .k{font-family:var(--anton);font-size:21px;color:var(--blue);letter-spacing:.04em;margin-top:8px}
 .cycle .card .k small{font-family:var(--gothic);font-weight:700;font-size:16px;color:var(--deep);margin-left:8px}
 
@@ -200,12 +202,11 @@ body.present .helper{display:none}
   <div class="row">
     <div class="c"><p class="n">0</p><p class="w">はじめに</p><p class="m">5分</p></div>
     <div class="c"><p class="n">1</p><p class="w">いまの言葉</p><p class="m">10分</p></div>
-    <div class="c"><p class="n">2</p><p class="w">旅</p><p class="m">20分</p></div>
-    <div class="c"><p class="n">3</p><p class="w">問い</p><p class="m">20分</p></div>
-    <div class="c"><p class="n">4</p><p class="w">創る</p><p class="m">20分</p></div>
-    <div class="c hl"><p class="n">5</p><p class="w">恩田の話</p><p class="m">15分</p></div>
-    <div class="c"><p class="n">6</p><p class="w">書き換える</p><p class="m">15分</p></div>
-    <div class="c"><p class="n">7</p><p class="w">おわりに</p><p class="m">15分</p></div>
+    <div class="c"><p class="n">2</p><p class="w">参加した理由</p><p class="m">20分</p></div>
+    <div class="c"><p class="n">3</p><p class="w">4つの言葉</p><p class="m">40分</p></div>
+    <div class="c hl"><p class="n">4</p><p class="w">恩田の話</p><p class="m">15分</p></div>
+    <div class="c"><p class="n">5</p><p class="w">書き換える</p><p class="m">15分</p></div>
+    <div class="c"><p class="n">6</p><p class="w">おわりに</p><p class="m">15分</p></div>
   </div>
   <span class="pg">3</span>
 </section>
@@ -225,23 +226,23 @@ body.present .helper{display:none}
   <span class="pg" style="color:rgba(255,255,255,.7)">4</span>
 </section>
 
-<!-- ========== P5 問いかけ ========== -->
-<section class="slide question on-blue">
-  <div class="body">
-    <span class="stag">WORK 2</span>
-    <p class="q">最近、心が動いた場面は<br>いつ、どこでしたか？</p>
-  </div>
-  <span class="pg">5</span>
-</section>
-
-<!-- ========== P6 ワーク2 ========== -->
+<!-- ========== P5 ワーク2 ========== -->
 <section class="slide work">
   <div class="left">
     <span class="stag">WORK 2</span>
-    <h2 class="title">心が動いた場面を書いて、<br>4人で話す</h2>
+    <h2 class="title">POOLOに参加した理由と、<br>期待している変化を<br>書いて、4人で話す</h2>
   </div>
   <div class="plane"></div>
-  <img class="photo" src="images/c-tabi-plain.jpg" alt="旅先で写真を撮る人と、地図を持つ旅する女性の絵">
+  <img class="photo" src="images/c-taiwa-plain.jpg" alt="テラスで話す2人と、ノートを持つ旅する女性の絵">
+  <span class="pg">5</span>
+</section>
+
+<!-- ========== P6 問いかけ ========== -->
+<section class="slide question on-blue">
+  <div class="body">
+    <span class="stag">WORK 2</span>
+    <p class="q">8ヶ月が終わったとき、<br>自分のどこが<br>変わっていてほしいですか？</p>
+  </div>
   <span class="pg">6</span>
 </section>
 
@@ -249,96 +250,117 @@ body.present .helper{display:none}
 <section class="slide work flip">
   <div class="left">
     <span class="stag">WORK 3</span>
-    <h2 class="title">場面を問いの形にして、<br>仲間の一言で書き換える</h2>
-    <p class="form">なぜ私は、［いつ・どこで・誰といたとき］に、<br>［どう反応する］のか</p>
+    <h2 class="title">旅・問い・創る・探究は、<br>その変化に<br>何をしてくれるだろう</h2>
   </div>
   <div class="plane"></div>
   <img class="photo" src="images/c-toi-plain.jpg" alt="ノートを開いて話す人と、旅する女性の絵">
   <span class="pg">7</span>
 </section>
 
-<!-- ========== P8 ワーク4 ========== -->
-<section class="slide work">
-  <div class="left">
-    <span class="stag">WORK 4</span>
-    <h2 class="title">2つ目の問いを書いて、<br>来月試すことを決める</h2>
-    <p class="form">［大切にしたいこと］を、<br>私は［どこで・誰と］どうつくれるのか</p>
-  </div>
+<!-- ========== P8〜11 4つの言葉を自分で考える ========== -->
+<section class="slide def ask">
   <div class="plane"></div>
-  <img class="photo" src="images/c-kyoso-plain.jpg" alt="ノートパソコンを囲んで笑う2人と、旅する女性の絵">
+  <div class="term"><span class="w">旅</span></div>
+  <div class="body">
+    <p>旅は、自分の何を<br>変えてくれる？</p>
+  </div>
   <span class="pg">8</span>
 </section>
 
-<!-- ========== P9 中扉 ========== -->
+<section class="slide def flip ask">
+  <div class="plane"></div>
+  <div class="term"><span class="w two">問い</span></div>
+  <div class="body">
+    <p>問いを持つと、<br>自分の何が変わる？</p>
+  </div>
+  <span class="pg">9</span>
+</section>
+
+<section class="slide def ask">
+  <div class="plane"></div>
+  <div class="term"><span class="w two">創る</span></div>
+  <div class="body">
+    <p>誰かと創ると、<br>自分の何が変わる？</p>
+  </div>
+  <span class="pg">10</span>
+</section>
+
+<section class="slide def flip ask">
+  <div class="plane"></div>
+  <div class="term"><span class="w two">探究</span></div>
+  <div class="body">
+    <p>旅・問い・創るを<br>続けていくと、<br>自分はどうなっていく？</p>
+  </div>
+  <span class="pg">11</span>
+</section>
+
+<!-- ========== P12 中扉 ========== -->
 <section class="slide divider">
   <div class="plane"></div>
   <img class="woman" src="images/woman-notebook.png" alt="ノートを持つ旅する女性の絵">
   <div class="body">
-    <span class="stag">WORK 5</span>
+    <span class="stag">WORK 4</span>
     <h2 class="title">ここから、資料の言葉と<br>並べてみます</h2>
   </div>
-  <span class="pg" style="color:rgba(255,255,255,.7)">9</span>
+  <span class="pg" style="color:rgba(255,255,255,.7)">12</span>
 </section>
 
-<!-- ========== P10 定義 旅 ========== -->
+<!-- ========== P13〜16 資料の定義 ========== -->
 <section class="slide def">
   <div class="plane"></div>
   <div class="term"><span class="w">旅</span></div>
   <div class="body">
     <p>いつもの暮らしの外に出かけ、<br>いつもの当たり前が通じない場所で、<br>誰かの暮らしに触れて<br><em>心が動く経験</em>をすること。</p>
   </div>
-  <span class="pg">10</span>
+  <span class="pg">13</span>
 </section>
 
-<!-- ========== P11 定義 問い ========== -->
 <section class="slide def flip">
   <div class="plane"></div>
   <div class="term"><span class="w two">問い</span></div>
   <div class="body">
     <p>一言では答えが出ない文で、<br><em>「私」と場面が入っている</em>もの。</p>
   </div>
-  <span class="pg">11</span>
+  <span class="pg">14</span>
 </section>
 
-<!-- ========== P12 定義 創る ========== -->
 <section class="slide def">
   <div class="plane"></div>
   <div class="term"><span class="w two">創る</span><span class="also">資料では「共創」</span></div>
   <div class="body">
     <p>問いを持って人と一緒にやってみて、<br>分かったことを<br><em>その人と分かち合う</em>こと。</p>
   </div>
-  <span class="pg">12</span>
+  <span class="pg">15</span>
 </section>
 
-<!-- ========== P13 定義 探究 ========== -->
 <section class="slide def flip">
   <div class="plane"></div>
   <div class="term"><span class="w two">探究</span></div>
   <div class="body">
     <p>心が動く問いを自分で立て、<br>仲間と分かち合いながら、<br><em>自分で決めて動きつづける</em>こと。</p>
   </div>
-  <span class="pg">13</span>
+  <span class="pg">16</span>
 </section>
 
-<!-- ========== P14 今日の1周 ========== -->
+<!-- ========== P17 POOLOの8ヶ月 ========== -->
 <section class="slide cycle">
   <div class="head">
-    <h2 class="title">ワーク2〜4は、POOLOと同じ流れ</h2>
+    <h2 class="title">POOLOの8ヶ月は、この4つをくり返す</h2>
   </div>
   <div class="plane"></div>
   <div class="row">
-    <div class="card"><img src="images/c-tabi-plain.jpg" alt=""><p class="w">旅</p><p class="k">WORK 2<small>場面を書く</small></p></div>
-    <div class="card"><img src="images/c-toi-plain.jpg" alt=""><p class="w">自問</p><p class="k">WORK 3<small>問いにする</small></p></div>
-    <div class="card"><img src="images/c-taiwa-plain.jpg" alt=""><p class="w">対話</p><p class="k">WORK 3<small>書き換える</small></p></div>
-    <div class="card"><img src="images/c-kyoso-plain.jpg" alt=""><p class="w">共創</p><p class="k">WORK 4<small>試すことを決める</small></p></div>
+    <div class="card"><img src="images/c-tabi-plain.jpg" alt=""><p class="w">旅</p></div>
+    <div class="card"><img src="images/c-toi-plain.jpg" alt=""><p class="w">自問</p></div>
+    <div class="card"><img src="images/c-taiwa-plain.jpg" alt=""><p class="w">対話</p></div>
+    <div class="card"><img src="images/c-kyoso-plain.jpg" alt=""><p class="w">共創</p></div>
   </div>
-  <span class="pg">14</span>
+  <span class="pg">17</span>
 </section>
 
-<!-- ========== P15 ワーク6 ========== -->
+<!-- ========== P18 ワーク5 ========== -->
 <section class="slide work lines">
   <div class="left">
-    <span class="stag">WORK 6</span>
+    <span class="stag">WORK 5</span>
     <h2 class="title">最初に書いた4つを、<br>いまの言葉で書き直す</h2>
   </div>
   <div class="plane"></div>
@@ -347,18 +369,17 @@ body.present .helper{display:none}
     <p>旅とは？</p><p>問いとは？</p><p>創るとは？</p><p>探究とは？</p>
     <span class="ver">v1.1</span>
   </div>
-  <span class="pg" style="color:rgba(255,255,255,.7)">15</span>
+  <span class="pg" style="color:rgba(255,255,255,.7)">18</span>
 </section>
 
-<!-- ========== P16 おわりの問い ========== -->
+<!-- ========== P19 おわりの問い ========== -->
 <section class="slide question on-blue">
   <div class="back"></div>
   <img class="woman" src="images/woman-notebook.png" alt="ノートを持つ旅する女性の絵">
   <div class="body">
-    <span class="stag">WORK 7</span>
     <p class="q">最後に、時間を忘れて<br>誰かと話したのは<br>いつですか？</p>
   </div>
-  <span class="pg">16</span>
+  <span class="pg">19</span>
 </section>
 
 <p class="helper">F キーで発表用の表示（← → で移動、Esc で戻る）</p>
