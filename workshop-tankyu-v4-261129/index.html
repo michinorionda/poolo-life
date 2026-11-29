@@ -54,12 +54,19 @@ body{font-family:var(--gothic);color:var(--ink);background:#E9EDEE;line-height:1
 .steps b small{font-family:var(--gothic);font-weight:700;font-size:17px;margin-right:8px;color:var(--deep)}
 
 /* ===== 1 表紙 ===== */
+.cover{background:var(--blue)}
 .cover .img{position:absolute;right:0;top:0;width:620px;height:720px;object-fit:cover;object-position:100% center}
-.cover .plane{left:-80px;top:-90px;width:795px;height:900px;transform:rotate(5deg)}
-.cover .txt{position:absolute;left:64px;top:0;bottom:0;width:470px;display:flex;flex-direction:column;justify-content:center;color:#fff}
-.cover .stag{font-size:120px}
-.cover .name{font-family:var(--mincho);font-weight:800;font-size:70px;line-height:1.2;letter-spacing:.06em;margin-top:26px}
-.cover .title{font-size:31px;line-height:1.6;margin-top:30px;white-space:nowrap}
+.cover .plane{left:-80px;top:-90px;width:830px;height:900px;transform:rotate(5deg)}
+.cover .shade{position:absolute;left:-160px;top:340px;width:640px;height:520px;background:#fff;opacity:.1;transform:rotate(-7deg)}
+.cover .top{position:absolute;left:72px;top:52px;display:flex;align-items:flex-end;gap:20px;color:#fff}
+.cover .top .stag{font-size:58px}
+.cover .top .name{font-family:var(--mincho);font-weight:700;font-size:24px;letter-spacing:.14em;padding-bottom:4px}
+.cover .words{position:absolute;left:72px;top:138px;color:#fff;font-family:var(--mincho);font-weight:800;font-size:92px;line-height:1.16;letter-spacing:.04em}
+.cover .words span{display:block}
+.cover .words span:nth-child(2){margin-left:86px}
+.cover .words span:nth-child(3){margin-left:172px}
+.cover .words span:nth-child(4){margin-left:258px}
+.cover .tail{position:absolute;left:76px;bottom:50px;color:#fff;font-family:var(--mincho);font-weight:700;font-size:30px;letter-spacing:.08em}
 
 /* ===== 2 今日やりたいこと ===== */
 .aim .plane{right:-110px;top:-70px;width:470px;height:900px;transform:rotate(5deg)}
@@ -168,11 +175,10 @@ body.present .helper{display:none}
 <section class="slide cover">
   <img class="img" src="images/kv-tankyu.jpg" alt="">
   <div class="plane"></div>
-  <div class="txt">
-    <span class="stag">POOLO</span>
-    <p class="name">探究ワーク</p>
-    <h1 class="title">旅・問い・創る・探究を、<br>自分の言葉で書いてみる</h1>
-  </div>
+  <div class="shade"></div>
+  <div class="top"><span class="stag">POOLO</span><span class="name">探究ワーク</span></div>
+  <h1 class="words"><span>旅</span><span>問い</span><span>創る</span><span>探究</span></h1>
+  <p class="tail">を、自分の言葉で書いてみる</p>
 </section>
 
 <!-- ========== P2 今日やりたいこと ========== -->
@@ -197,7 +203,7 @@ body.present .helper{display:none}
     <div class="c"><p class="n">2</p><p class="w">旅</p><p class="m">20分</p></div>
     <div class="c"><p class="n">3</p><p class="w">問い</p><p class="m">20分</p></div>
     <div class="c"><p class="n">4</p><p class="w">創る</p><p class="m">20分</p></div>
-    <div class="c hl"><p class="n">5</p><p class="w">資料の言葉</p><p class="m">15分</p></div>
+    <div class="c hl"><p class="n">5</p><p class="w">恩田の話</p><p class="m">15分</p></div>
     <div class="c"><p class="n">6</p><p class="w">書き換える</p><p class="m">15分</p></div>
     <div class="c"><p class="n">7</p><p class="w">おわりに</p><p class="m">15分</p></div>
   </div>
@@ -277,10 +283,9 @@ body.present .helper{display:none}
 <!-- ========== P10 定義 旅 ========== -->
 <section class="slide def">
   <div class="plane"></div>
-  <div class="term"><span class="lbl">資料の言葉</span><span class="w">旅</span></div>
+  <div class="term"><span class="w">旅</span></div>
   <div class="body">
     <p>いつもの暮らしの外に出かけ、<br>いつもの当たり前が通じない場所で、<br>誰かの暮らしに触れて<br><em>心が動く経験</em>をすること。</p>
-    <small>資料3章</small>
   </div>
   <span class="pg">10</span>
 </section>
@@ -288,10 +293,9 @@ body.present .helper{display:none}
 <!-- ========== P11 定義 問い ========== -->
 <section class="slide def flip">
   <div class="plane"></div>
-  <div class="term"><span class="lbl">資料の言葉</span><span class="w two">問い</span></div>
+  <div class="term"><span class="w two">問い</span></div>
   <div class="body">
     <p>一言では答えが出ない文で、<br><em>「私」と場面が入っている</em>もの。</p>
-    <small>資料編「4つのステップで共通して使う言葉」</small>
   </div>
   <span class="pg">11</span>
 </section>
@@ -299,10 +303,9 @@ body.present .helper{display:none}
 <!-- ========== P12 定義 創る ========== -->
 <section class="slide def">
   <div class="plane"></div>
-  <div class="term"><span class="lbl">資料の言葉</span><span class="w two">創る</span><span class="also">資料では「共創」</span></div>
+  <div class="term"><span class="w two">創る</span><span class="also">資料では「共創」</span></div>
   <div class="body">
     <p>問いを持って人と一緒にやってみて、<br>分かったことを<br><em>その人と分かち合う</em>こと。</p>
-    <small>資料編「4つのステップの定義」</small>
   </div>
   <span class="pg">12</span>
 </section>
@@ -310,10 +313,9 @@ body.present .helper{display:none}
 <!-- ========== P13 定義 探究 ========== -->
 <section class="slide def flip">
   <div class="plane"></div>
-  <div class="term"><span class="lbl">資料の言葉</span><span class="w two">探究</span></div>
+  <div class="term"><span class="w two">探究</span></div>
   <div class="body">
     <p>心が動く問いを自分で立て、<br>仲間と分かち合いながら、<br><em>自分で決めて動きつづける</em>こと。</p>
-    <small>資料5章</small>
   </div>
   <span class="pg">13</span>
 </section>
@@ -321,7 +323,7 @@ body.present .helper{display:none}
 <!-- ========== P14 今日の1周 ========== -->
 <section class="slide cycle">
   <div class="head">
-    <h2 class="title">ワーク2〜4は、POOLOの1周と同じ順番でした</h2>
+    <h2 class="title">ワーク2〜4は、POOLOと同じ流れ</h2>
   </div>
   <div class="plane"></div>
   <div class="row">
