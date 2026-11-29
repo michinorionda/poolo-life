@@ -57,9 +57,9 @@ body{font-family:var(--gothic);color:var(--ink);background:#E9EDEE;line-height:1
 .cover .img{position:absolute;right:0;top:0;width:740px;height:720px;object-fit:cover;object-position:100% center}
 .cover .plane{left:-80px;top:-60px;width:620px;height:900px;transform:rotate(-5deg)}
 .cover .txt{position:absolute;left:64px;top:0;bottom:0;width:470px;display:flex;flex-direction:column;justify-content:center;color:#fff}
-.cover .stag{font-size:150px}
-.cover .title{font-size:33px;line-height:1.6;margin-top:36px;white-space:nowrap}
-.cover p{font-size:17px;margin-top:22px;opacity:.9;letter-spacing:.08em}
+.cover .stag{font-size:120px}
+.cover .name{font-family:var(--mincho);font-weight:800;font-size:70px;line-height:1.2;letter-spacing:.06em;margin-top:26px}
+.cover .title{font-size:31px;line-height:1.6;margin-top:30px;white-space:nowrap}
 
 /* ===== 2 今日やりたいこと ===== */
 .aim .plane{right:-110px;top:-70px;width:470px;height:900px;transform:rotate(5deg)}
@@ -125,7 +125,7 @@ body{font-family:var(--gothic);color:var(--ink);background:#E9EDEE;line-height:1
 .def .plane{left:-120px;top:-80px;width:660px;height:900px;transform:rotate(4deg)}
 .def.flip .plane{transform:rotate(-4deg);left:-140px}
 .def .term{position:absolute;left:64px;top:0;bottom:0;width:440px;display:flex;flex-direction:column;justify-content:center;color:#fff}
-.def .term .stag{font-size:72px;opacity:.95}
+.def .term .lbl{font-size:22px;font-weight:700;letter-spacing:.12em;opacity:.9}
 .def .term .w{font-family:var(--mincho);font-weight:800;font-size:230px;line-height:1.05;margin-top:10px;white-space:nowrap}
 .def .term .w.two{font-size:176px;margin-top:22px}
 .def .term .also{font-family:var(--mincho);font-weight:700;font-size:30px;margin-top:22px}
@@ -168,9 +168,9 @@ body.present .helper{display:none}
   <img class="img" src="images/kv-tankyu.jpg" alt="">
   <div class="plane"></div>
   <div class="txt">
-    <span class="stag">TANKYU</span>
+    <span class="stag">POOLO</span>
+    <p class="name">探究ワーク</p>
     <h1 class="title">旅・問い・創る・探究を、<br>自分の言葉で書いてみる</h1>
-    <p>POOLO　探究ワーク</p>
   </div>
 </section>
 
@@ -231,7 +231,7 @@ body.present .helper{display:none}
 <!-- ========== P5 問いかけ ========== -->
 <section class="slide question on-blue">
   <div class="body">
-    <span class="stag">TABI</span>
+    <span class="stag">WORK 2</span>
     <p class="q">最近、心が動いた場面は<br>いつ、どこでしたか？</p>
     <p class="qs">遠くへの旅でなくても大丈夫です。</p>
   </div>
@@ -302,7 +302,7 @@ body.present .helper{display:none}
 <!-- ========== P10 定義 旅 ========== -->
 <section class="slide def">
   <div class="plane"></div>
-  <div class="term"><span class="stag">TABI</span><span class="w">旅</span></div>
+  <div class="term"><span class="lbl">資料の言葉</span><span class="w">旅</span></div>
   <div class="body">
     <p>いつもの暮らしの外に出かけ、<br>いつもの当たり前が通じない場所で、<br>誰かの暮らしに触れて<br><em>心が動く経験</em>をすること。</p>
     <small>資料3章</small>
@@ -313,7 +313,7 @@ body.present .helper{display:none}
 <!-- ========== P11 定義 問い ========== -->
 <section class="slide def flip">
   <div class="plane"></div>
-  <div class="term"><span class="stag">TOI</span><span class="w two">問い</span></div>
+  <div class="term"><span class="lbl">資料の言葉</span><span class="w two">問い</span></div>
   <div class="body">
     <p>一言では答えが出ない文で、<br><em>「私」と場面が入っている</em>もの。</p>
     <small>資料編「4つのステップで共通して使う言葉」</small>
@@ -324,7 +324,7 @@ body.present .helper{display:none}
 <!-- ========== P12 定義 創る ========== -->
 <section class="slide def">
   <div class="plane"></div>
-  <div class="term"><span class="stag">KYOSO</span><span class="w two">創る</span><span class="also">資料では「共創」</span></div>
+  <div class="term"><span class="lbl">資料の言葉</span><span class="w two">創る</span><span class="also">資料では「共創」</span></div>
   <div class="body">
     <p>問いを持って人と一緒にやってみて、<br>分かったことを<br><em>その人と分かち合う</em>こと。</p>
     <small>資料編「4つのステップの定義」</small>
@@ -335,7 +335,7 @@ body.present .helper{display:none}
 <!-- ========== P13 定義 探究 ========== -->
 <section class="slide def flip">
   <div class="plane"></div>
-  <div class="term"><span class="stag">TANKYU</span><span class="w two">探究</span></div>
+  <div class="term"><span class="lbl">資料の言葉</span><span class="w two">探究</span></div>
   <div class="body">
     <p>心が動く問いを自分で立て、<br>仲間と分かち合いながら、<br><em>自分で決めて動きつづける</em>こと。</p>
     <small>資料5章</small>
