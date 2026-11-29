@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>探究ワーク　スライド v2</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Shippori+Mincho+B1:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* =============================================================
+   POOLO LIFEのトップ画像と同じ作り（261115の決定版の絵に合わせる）
+   ・傾けた平らな青い面
+   ・白いふちの写真
+   ・1文字ずつずらした太い英字（Anton）
+   ・和文の題は明朝
+   横の罫線、囲み、小さな飾りは使わない。
+   ============================================================= */
+:root{
+  --blue:#189BBC; --deep:#127E9A; --ink:#173A43; --soft:#3B5560; --mute:#8A9BA1;
+  --mincho:'Shippori Mincho B1','Hiragino Mincho ProN',serif;
+  --gothic:'Noto Sans JP','Hiragino Sans',sans-serif;
+  --anton:'Anton','Impact',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--gothic);color:var(--ink);background:#E9EDEE;line-height:1.7;-webkit-font-smoothing:antialiased}
+
+.slide{width:1280px;height:720px;margin:24px auto;background:#fff;position:relative;overflow:hidden}
+.plane{position:absolute;background:var(--blue)}
+.pg{position:absolute;right:44px;bottom:26px;font-family:var(--anton);font-size:18px;color:var(--mute);letter-spacing:.06em;z-index:5}
+.on-blue .pg{color:rgba(255,255,255,.7)}
+
+/* ずらした英字。文字ごとの <i> はスクリプトで入れる */
+.stag{font-family:var(--anton);line-height:1;display:inline-flex;align-items:flex-end;letter-spacing:.01em;white-space:pre}
+.stag i{font-style:normal;display:inline-block;transform-origin:bottom}
+.stag i:nth-child(8n+1){transform:translateY(-10%)}
+.stag i:nth-child(8n+2){transform:translateY(6%) scale(.86)}
+.stag i:nth-child(8n+3){transform:translateY(-4%)}
+.stag i:nth-child(8n+4){transform:translateY(8%) scale(.92)}
+.stag i:nth-child(8n+5){transform:translateY(-8%) scale(.9)}
+.stag i:nth-child(8n+6){transform:translateY(4%)}
+.stag i:nth-child(8n+7){transform:translateY(-6%) scale(.94)}
+.stag i:nth-child(8n+8){transform:translateY(7%) scale(.88)}
+
+.title{font-family:var(--mincho);font-weight:700;letter-spacing:.03em;line-height:1.5}
+.photo{position:absolute;border:12px solid #fff;display:block}
+
+/* 手順（誰が・何分・何をする） */
+.steps{display:grid;gap:16px}
+.steps div{display:flex;gap:22px;align-items:baseline;font-size:23px}
+.steps b{font-family:var(--anton);font-weight:400;color:var(--blue);font-size:30px;min-width:150px;letter-spacing:.02em;white-space:nowrap}
+.steps b em{font-family:var(--gothic);font-style:normal;font-weight:700;font-size:18px;margin-left:3px;color:var(--deep)}
+.steps b small{font-family:var(--gothic);font-weight:700;font-size:17px;margin-right:8px;color:var(--deep)}
+
+/* ===== 1 表紙 ===== */
+.cover{background:var(--blue)}
+.cover .img{position:absolute;right:0;top:0;width:760px;height:720px;object-fit:cover;object-position:100% center}
+.cover .plane{left:-80px;top:-90px;width:624px;height:900px;transform:rotate(-5deg)}
+.cover .shade{position:absolute;left:-160px;top:340px;width:640px;height:520px;background:#fff;opacity:.1;transform:rotate(-7deg)}
+.cover .top{position:absolute;left:72px;top:52px;display:flex;align-items:flex-end;gap:20px;color:#fff}
+.cover .top .stag{font-size:58px}
+.cover .top .name{font-family:var(--mincho);font-weight:700;font-size:24px;letter-spacing:.14em;padding-bottom:4px}
+.cover .words{position:absolute;left:72px;top:138px;color:#fff;font-family:var(--mincho);font-weight:800;font-size:92px;line-height:1.16;letter-spacing:.04em}
+.cover .words span{display:block}
+.cover .words span:nth-child(2){margin-left:86px}
+.cover .words span:nth-child(3){margin-left:172px}
+.cover .words span:nth-child(4){margin-left:258px}
+.cover .tail{position:absolute;left:76px;bottom:50px;color:#fff;font-family:var(--mincho);font-weight:700;font-size:30px;letter-spacing:.08em}
+
+/* ===== 2 今日やりたいこと ===== */
+.aim .plane{right:-110px;top:-70px;width:470px;height:900px;transform:rotate(5deg)}
+.aim .woman{position:absolute;right:20px;bottom:0;height:590px}
+.aim .head{position:absolute;left:84px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.aim .stag{font-size:72px;color:var(--blue)}
+.aim .title{font-size:54px;margin-top:30px}
+.aim .three{position:absolute;left:64px;bottom:72px;display:grid;grid-template-columns:repeat(3,236px);gap:26px}
+.aim .three .n{font-family:var(--mincho);font-weight:700;font-size:88px;line-height:1;color:var(--blue)}
+.aim .three p{font-family:var(--mincho);font-weight:700;font-size:24px;line-height:1.55;margin-top:12px}
+
+/* ===== 3 今日の流れ ===== */
+.flow .head{position:absolute;left:64px;top:60px}
+.flow .stag{font-size:72px;color:var(--blue)}
+.flow .title{font-size:46px;margin-top:26px}
+.flow .row{position:absolute;left:64px;right:40px;top:300px;display:grid;grid-template-columns:repeat(7,1fr)}
+.flow .c .n{font-family:var(--mincho);font-weight:700;font-size:100px;line-height:1;color:var(--blue)}
+.flow .c .w{font-family:var(--mincho);font-weight:700;font-size:23px;margin-top:14px;white-space:nowrap}
+.flow .c .m{font-size:17px;font-weight:700;color:var(--deep);margin-top:4px}
+.flow .c{position:relative}
+.flow .c.hl{color:#fff}
+.flow .c.hl::before{content:"";position:absolute;left:-26px;right:8px;top:-44px;bottom:-48px;background:var(--blue);transform:rotate(-4deg);z-index:-1}
+.flow .row{z-index:1}
+.flow .c.hl .n,.flow .c.hl .m{color:#fff}
+
+/* ===== ワークのスライド（左に文、右に絵） ===== */
+.work .left{position:absolute;left:64px;top:0;bottom:0;width:590px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.work .stag{font-size:100px;color:var(--blue)}
+.work .title{font-size:44px;margin-top:30px}
+.work .sub{font-size:22px;color:var(--soft);margin-top:20px}
+.work .form{font-family:var(--mincho);font-weight:700;font-size:24px;line-height:1.7;color:var(--deep);margin-top:24px}
+.work .steps{margin-top:32px}
+.work .plane{right:-70px;top:150px;width:660px;height:430px;transform:rotate(-5deg)}
+.work .photo{right:44px;top:170px;width:580px;transform:rotate(2deg)}
+.work.flip .plane{transform:rotate(4deg)}
+.work.flip .photo{transform:rotate(-2deg)}
+
+/* ワーク1・6：右に青い面と4つの言葉 */
+
+.lines .plane{right:-90px;top:-70px;width:600px;height:880px;transform:rotate(4deg)}
+.lines .four{position:absolute;right:86px;top:0;bottom:0;width:360px;display:flex;flex-direction:column;justify-content:center;color:#fff}
+.lines .four small{font-size:20px;letter-spacing:.08em;opacity:.9}
+.lines .four p{font-family:var(--mincho);font-weight:700;font-size:54px;line-height:1.62;letter-spacing:.04em}
+.lines .four .ver{font-family:var(--anton);font-size:34px;margin-top:20px;opacity:.9;letter-spacing:.04em}
+
+/* ===== 問い（全面の青） ===== */
+.question{background:var(--blue);color:#fff}
+.question .body{position:absolute;left:84px;top:0;bottom:0;width:820px;display:flex;flex-direction:column;justify-content:center}
+.question .stag{font-size:64px;opacity:.9}
+.question .q{font-family:var(--mincho);font-weight:700;font-size:58px;line-height:1.55;letter-spacing:.04em;margin-top:30px;white-space:nowrap}
+.question .qs{font-size:22px;margin-top:30px;opacity:.95}
+.question .woman{position:absolute;right:30px;bottom:0;height:600px}
+.question .back{position:absolute;right:-60px;bottom:-40px;width:520px;height:520px;background:#fff;opacity:.14;transform:rotate(-6deg)}
+
+/* ===== 中扉 ===== */
+.divider .plane{right:-100px;top:-70px;width:520px;height:900px;transform:rotate(5deg)}
+.divider .woman{position:absolute;right:60px;bottom:0;height:600px}
+.divider .body{position:absolute;left:84px;top:0;bottom:0;width:640px;display:flex;flex-direction:column;justify-content:center}
+.divider .stag{font-size:72px;color:var(--blue)}
+.divider .title{font-size:50px;margin-top:28px}
+.divider .sub{font-size:22px;color:var(--soft);margin-top:24px}
+
+/* ===== 定義 ===== */
+.def .plane{left:-120px;top:-80px;width:660px;height:900px;transform:rotate(4deg)}
+.def.flip .plane{transform:rotate(-4deg);left:-140px}
+.def .term{position:absolute;left:64px;top:0;bottom:0;width:440px;display:flex;flex-direction:column;justify-content:center;color:#fff}
+.def .term .lbl{font-size:22px;font-weight:700;letter-spacing:.12em;opacity:.9}
+.def .term .w{font-family:var(--mincho);font-weight:800;font-size:230px;line-height:1.05;margin-top:10px;white-space:nowrap}
+.def .term .w.two{font-size:176px;margin-top:22px}
+.def .term .also{font-family:var(--mincho);font-weight:700;font-size:30px;margin-top:22px}
+.def .body{position:absolute;left:640px;right:60px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center}
+.def .body p{font-family:var(--mincho);font-weight:700;font-size:35px;line-height:1.85;letter-spacing:.03em;white-space:nowrap}
+.def .body p em{font-style:normal;color:var(--deep)}
+.def .body small{margin-top:30px;font-size:17px;color:var(--mute)}
+
+.def .forms{display:flex;flex-direction:column;gap:46px}
+.def .forms .f .k{font-size:18px;font-weight:700;letter-spacing:.12em;color:var(--blue)}
+.def .forms .f p{font-size:31px;line-height:1.7;margin-top:10px}
+.def.ask .body p{font-size:48px;line-height:1.6}
+
+/* ===== POOLOの8ヶ月 ===== */
+.cycle .head{position:absolute;left:64px;top:52px}
+.cycle .stag{font-size:64px;color:var(--blue)}
+.cycle .title{font-size:42px;margin-top:44px}
+.cycle .plane{left:-60px;right:-60px;top:258px;height:170px;transform:rotate(-2deg)}
+.cycle .row{position:absolute;left:52px;right:52px;top:250px;display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.cycle .card img{width:100%;display:block;border:10px solid #fff}
+.cycle .card:nth-child(odd) img{transform:rotate(-2deg)}
+.cycle .card:nth-child(even) img{transform:rotate(2deg) translateY(10px)}
+.cycle .card .w{font-family:var(--mincho);font-weight:700;font-size:38px;margin-top:56px;line-height:1.2}
+.cycle .card .k{font-family:var(--anton);font-size:21px;color:var(--blue);letter-spacing:.04em;margin-top:8px}
+.cycle .card .k small{font-family:var(--gothic);font-weight:700;font-size:16px;color:var(--deep);margin-left:8px}
+
+/* ===== 発表用の表示（F キー） ===== */
+body.present{background:#111;overflow:hidden}
+body.present .slide{display:none;margin:0;position:absolute;top:50%;left:50%;transform-origin:center}
+body.present .slide.on{display:block}
+.helper{position:fixed;right:16px;bottom:14px;font-size:12px;color:#6B7C82;background:rgba(255,255,255,.9);padding:6px 10px;border-radius:4px}
+body.present .helper{display:none}
+@media print{
+  @page{size:1280px 720px;margin:0}
+  body{background:#fff}
+  .slide{margin:0;page-break-after:always}
+  .helper{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ========== P1 表紙 ========== -->
+<section class="slide cover">
+  <img class="img" src="images/kv-cover.jpg" alt="">
+  <div class="plane"></div>
+  <div class="shade"></div>
+  <div class="top"><span class="stag">POOLO</span><span class="name">探究ワーク</span></div>
+  <h1 class="words"><span>旅</span><span>問い</span><span>創る</span><span>探究</span></h1>
+  <p class="tail">を、自分の言葉で書いてみる</p>
+</section>
+
+<!-- ========== P2 今日やりたいこと ========== -->
+<section class="slide aim">
+  <div class="plane"></div>
+  <img class="woman" src="images/woman-notebook.png" alt="ノートを持つ旅する女性の絵">
+  <div class="head">
+    <span class="stag">TODAY</span>
+    <h2 class="title">旅・問い・創る・探究を、<br>自分のものにしたい</h2>
+  </div>
+  <span class="pg" style="color:rgba(255,255,255,.7)">2</span>
+</section>
+
+<!-- ========== P3 今日の流れ ========== -->
+<section class="slide flow">
+  <div class="head">
+    <h2 class="title">恩田の話は、後半で</h2>
+  </div>
+  <div class="row">
+    <div class="c"><p class="n">0</p><p class="w">はじめに</p><p class="m">5分</p></div>
+    <div class="c"><p class="n">1</p><p class="w">参加した理由</p><p class="m">15分</p></div>
+    <div class="c"><p class="n">2</p><p class="w">いまの言葉</p><p class="m">7分</p></div>
+    <div class="c"><p class="n">3</p><p class="w">4つの言葉</p><p class="m">28分</p></div>
+    <div class="c hl"><p class="n">4</p><p class="w">恩田の話</p><p class="m">15分</p></div>
+    <div class="c"><p class="n">5</p><p class="w">書き換える</p><p class="m">10分</p></div>
+    <div class="c"><p class="n">6</p><p class="w">おわりに</p><p class="m">10分</p></div>
+  </div>
+  <span class="pg">3</span>
+</section>
+
+<!-- ========== P4 ワーク1 ========== -->
+<section class="slide work">
+  <div class="left">
+    <span class="stag">WORK 1</span>
+    <h2 class="title">POOLOに参加した理由と、<br>この4ヶ月の影響を<br>書いて、話す</h2>
+  </div>
+  <div class="plane"></div>
+  <img class="photo" src="images/c-taiwa-plain.jpg" alt="テラスで話す2人と、ノートを持つ旅する女性の絵">
+  <span class="pg">4</span>
+</section>
+
+<!-- ========== P5 問いかけ ========== -->
+<section class="slide question on-blue">
+  <div class="body">
+    <span class="stag">WORK 1</span>
+    <p class="q">この4ヶ月の<br>POOLOの活動は、<br>いまの自分にどんな<br>影響を与えていますか？</p>
+  </div>
+  <span class="pg">5</span>
+</section>
+
+<!-- ========== P6 ワーク2 ========== -->
+<section class="slide work lines">
+  <div class="left">
+    <span class="stag">WORK 2</span>
+    <h2 class="title">旅・問い・創る・探究を、<br>いまの自分の言葉で書く</h2>
+  </div>
+  <div class="plane"></div>
+  <div class="four">
+    <small>私にとって、</small>
+    <p>旅とは？</p><p>問いとは？</p><p>創るとは？</p><p>探究とは？</p>
+    <span class="ver">v1.0</span>
+  </div>
+  <span class="pg" style="color:rgba(255,255,255,.7)">6</span>
+</section>
+
+<!-- ========== P7 ワーク3 ========== -->
+<section class="slide work flip">
+  <div class="left">
+    <span class="stag">WORK 3</span>
+    <h2 class="title">旅・問い・創る・探究は、<br>自分にどんな影響が<br>あるだろう</h2>
+  </div>
+  <div class="plane"></div>
+  <img class="photo" src="images/c-toi-plain.jpg" alt="ノートを開いて話す人と、旅する女性の絵">
+  <span class="pg">7</span>
+</section>
+
+<!-- ========== P8〜11 4つの言葉を自分で考える ========== -->
+<section class="slide def ask">
+  <div class="plane"></div>
+  <div class="term"><span class="w">旅</span></div>
+  <div class="body">
+    <p>旅をすると、<br>自分にどんな影響がある？</p>
+  </div>
+  <span class="pg">8</span>
+</section>
+
+<section class="slide def flip ask">
+  <div class="plane"></div>
+  <div class="term"><span class="w two">問い</span></div>
+  <div class="body">
+    <p>問いを持つと、<br>自分にどんな影響がある？</p>
+  </div>
+  <span class="pg">9</span>
+</section>
+
+<section class="slide def ask">
+  <div class="plane"></div>
+  <div class="term"><span class="w two">創る</span></div>
+  <div class="body">
+    <p>誰かと創ると、<br>自分にどんな影響がある？</p>
+  </div>
+  <span class="pg">10</span>
+</section>
+
+<section class="slide def flip ask">
+  <div class="plane"></div>
+  <div class="term"><span class="w two">探究</span></div>
+  <div class="body">
+    <p>旅・問い・創るを<br>続けていくと、<br>自分にどんな影響がある？</p>
+  </div>
+  <span class="pg">11</span>
+</section>
+
+<!-- ========== P12 中扉 ========== -->
+<section class="slide divider">
+  <div class="plane"></div>
+  <img class="woman" src="images/woman-notebook.png" alt="ノートを持つ旅する女性の絵">
+  <div class="body">
+    <span class="stag">WORK 4</span>
+    <h2 class="title">ここから、資料の言葉と<br>並べてみます</h2>
+  </div>
+  <span class="pg" style="color:rgba(255,255,255,.7)">12</span>
+</section>
+
+<!-- ========== P13〜16 資料の定義 ========== -->
+<section class="slide def">
+  <div class="plane"></div>
+  <div class="term"><span class="w">旅</span></div>
+  <div class="body">
+    <p>いつもの暮らしの外に出かけ、<br>いつもの当たり前が通じない場所で、<br>誰かの暮らしに触れて<br><em>心が動く経験</em>をすること。</p>
+  </div>
+  <span class="pg">13</span>
+</section>
+
+<section class="slide def flip">
+  <div class="plane"></div>
+  <div class="term"><span class="w two">問い</span></div>
+  <div class="body">
+    <p>一言では答えが出ない文で、<br><em>「私」と場面が入っている</em>もの。</p>
+  </div>
+  <span class="pg">14</span>
+</section>
+<section class="slide def flip">
+  <div class="plane"></div>
+  <div class="term"><span class="w two">問い</span><span class="also">には、2つの形がある</span></div>
+  <div class="body">
+    <div class="forms">
+      <div class="f"><span class="k">知るための問い</span><p>なぜ私は、<br>［いつ・どこで・誰といたとき］に、<br><em>［どう反応する］のか</em></p></div>
+      <div class="f"><span class="k">つくるための問い</span><p>［大切にしたいこと］を、<br>私は［どこで・誰と］<br><em>どうつくれるのか</em></p></div>
+    </div>
+  </div>
+  <span class="pg">15</span>
+</section>
+
+<section class="slide def">
+  <div class="plane"></div>
+  <div class="term"><span class="w two">創る</span></div>
+  <div class="body">
+    <p>問いを持って人と一緒にやってみて、<br>分かったことを<br><em>その人と分かち合う</em>こと。</p>
+  </div>
+  <span class="pg">16</span>
+</section>
+
+<section class="slide def flip">
+  <div class="plane"></div>
+  <div class="term"><span class="w two">探究</span></div>
+  <div class="body">
+    <p>心が動く問いを自分で立て、<br>仲間と分かち合いながら、<br><em>自分で決めて動きつづける</em>こと。</p>
+  </div>
+  <span class="pg">17</span>
+</section>
+
+<!-- ========== P17 POOLOの8ヶ月 ========== -->
+<section class="slide cycle">
+  <div class="head">
+    <h2 class="title">POOLOの8ヶ月は、この4つをくり返す</h2>
+  </div>
+  <div class="plane"></div>
+  <div class="row">
+    <div class="card"><img src="images/c-tabi-plain.jpg" alt=""><p class="w">旅</p></div>
+    <div class="card"><img src="images/c-toi-plain.jpg" alt=""><p class="w">自問</p></div>
+    <div class="card"><img src="images/c-taiwa-plain.jpg" alt=""><p class="w">対話</p></div>
+    <div class="card"><img src="images/c-kyoso-plain.jpg" alt=""><p class="w">共創</p></div>
+  </div>
+  <span class="pg">18</span>
+</section>
+
+<!-- ========== P18 ワーク5 ========== -->
+<section class="slide work lines">
+  <div class="left">
+    <span class="stag">WORK 5</span>
+    <h2 class="title">最初に書いた4つを、<br>いまの言葉で書き直す</h2>
+  </div>
+  <div class="plane"></div>
+  <div class="four">
+    <small>私にとって、</small>
+    <p>旅とは？</p><p>問いとは？</p><p>創るとは？</p><p>探究とは？</p>
+    <span class="ver">v1.1</span>
+  </div>
+  <span class="pg" style="color:rgba(255,255,255,.7)">18</span>
+</section>
+
+<!-- ========== P19 おわりの問い ========== -->
+<section class="slide question on-blue">
+  <div class="back"></div>
+  <img class="woman" src="images/woman-notebook.png" alt="ノートを持つ旅する女性の絵">
+  <div class="body">
+    <p class="q" style="font-size:52px">最近、時間を忘れて<br>夢中になっていることは<br>ありますか？</p>
+  </div>
+  <span class="pg">20</span>
+</section>
+
+<p class="helper">F キーで発表用の表示（← → で移動、Esc で戻る）</p>
+
+<script>
+(function () {
+  /* ずらした英字：1文字ずつ <i> に分ける */
+  document.querySelectorAll('.stag').forEach(function (el) {
+    var t = el.textContent; el.textContent = '';
+    t.split('').forEach(function (ch) {
+      var i = document.createElement('i'); i.textContent = ch === ' ' ? ' ' : ch; el.appendChild(i);
+    });
+  });
+
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var i = 0;
+  function fit() {
+    var k = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+    slides.forEach(function (s) {
+      s.style.transform = document.body.classList.contains('present')
+        ? 'translate(-50%, -50%) scale(' + k + ')' : '';
+    });
+  }
+  function show(n) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach(function (s, k) { s.classList.toggle('on', k === i); });
+  }
+  document.addEventListener('keydown', function (e) {
+    var on = document.body.classList.contains('present');
+    if (e.key === 'f' || e.key === 'F') { document.body.classList.toggle('present'); show(i); fit(); return; }
+    if (!on) return;
+    if (e.key === 'Escape') { document.body.classList.remove('present'); fit(); return; }
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); show(i + 1); }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); show(i - 1); }
+  });
+  document.addEventListener('click', function () {
+    if (document.body.classList.contains('present')) show(i + 1);
+  });
+  window.addEventListener('resize', fit);
+})();
+</script>
+</body>
+</html>
