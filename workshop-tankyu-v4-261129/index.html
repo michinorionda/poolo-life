@@ -54,8 +54,8 @@ body{font-family:var(--gothic);color:var(--ink);background:#E9EDEE;line-height:1
 .steps b small{font-family:var(--gothic);font-weight:700;font-size:17px;margin-right:8px;color:var(--deep)}
 
 /* ===== 1 表紙 ===== */
-.cover .img{position:absolute;right:0;top:0;width:740px;height:720px;object-fit:cover;object-position:100% center}
-.cover .plane{left:-80px;top:-60px;width:620px;height:900px;transform:rotate(-5deg)}
+.cover .img{position:absolute;right:0;top:0;width:620px;height:720px;object-fit:cover;object-position:100% center}
+.cover .plane{left:-80px;top:-90px;width:795px;height:900px;transform:rotate(5deg)}
 .cover .txt{position:absolute;left:64px;top:0;bottom:0;width:470px;display:flex;flex-direction:column;justify-content:center;color:#fff}
 .cover .stag{font-size:120px}
 .cover .name{font-family:var(--mincho);font-weight:800;font-size:70px;line-height:1.2;letter-spacing:.06em;margin-top:26px}
@@ -68,15 +68,15 @@ body{font-family:var(--gothic);color:var(--ink);background:#E9EDEE;line-height:1
 .aim .stag{font-size:72px;color:var(--blue)}
 .aim .title{font-size:42px;margin-top:22px}
 .aim .three{position:absolute;left:64px;bottom:72px;display:grid;grid-template-columns:repeat(3,236px);gap:26px}
-.aim .three .n{font-family:var(--anton);font-size:84px;line-height:1;color:var(--blue)}
+.aim .three .n{font-family:var(--mincho);font-weight:700;font-size:88px;line-height:1;color:var(--blue)}
 .aim .three p{font-family:var(--mincho);font-weight:700;font-size:24px;line-height:1.55;margin-top:12px}
 
 /* ===== 3 今日の流れ ===== */
 .flow .head{position:absolute;left:64px;top:60px}
 .flow .stag{font-size:72px;color:var(--blue)}
-.flow .title{font-size:40px;margin-top:22px}
-.flow .row{position:absolute;left:64px;right:40px;top:350px;display:grid;grid-template-columns:repeat(8,1fr)}
-.flow .c .n{font-family:var(--anton);font-size:96px;line-height:1;color:var(--blue)}
+.flow .title{font-size:46px;margin-top:26px}
+.flow .row{position:absolute;left:64px;right:40px;top:300px;display:grid;grid-template-columns:repeat(8,1fr)}
+.flow .c .n{font-family:var(--mincho);font-weight:700;font-size:100px;line-height:1;color:var(--blue)}
 .flow .c .w{font-family:var(--mincho);font-weight:700;font-size:23px;margin-top:14px;white-space:nowrap}
 .flow .c .m{font-size:17px;font-weight:700;color:var(--deep);margin-top:4px}
 .flow .c{position:relative}
@@ -137,7 +137,7 @@ body{font-family:var(--gothic);color:var(--ink);background:#E9EDEE;line-height:1
 /* ===== 14 今日の1周 ===== */
 .cycle .head{position:absolute;left:64px;top:52px}
 .cycle .stag{font-size:64px;color:var(--blue)}
-.cycle .title{font-size:38px;margin-top:18px}
+.cycle .title{font-size:42px;margin-top:44px}
 .cycle .plane{left:-60px;right:-60px;top:262px;height:230px;transform:rotate(-2deg)}
 .cycle .row{position:absolute;left:52px;right:52px;top:250px;display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
 .cycle .card img{width:100%;display:block;border:10px solid #fff}
@@ -193,7 +193,6 @@ body.present .helper{display:none}
 <!-- ========== P3 今日の流れ ========== -->
 <section class="slide flow">
   <div class="head">
-    <span class="stag">120 MIN</span>
     <h2 class="title">資料の話は、後半の15分だけにします</h2>
   </div>
   <div class="row">
@@ -346,7 +345,6 @@ body.present .helper{display:none}
 <!-- ========== P14 今日の1周 ========== -->
 <section class="slide cycle">
   <div class="head">
-    <span class="stag">1 CYCLE</span>
     <h2 class="title">ワーク2〜4は、POOLOの1周と同じ順番でした</h2>
   </div>
   <div class="plane"></div>
