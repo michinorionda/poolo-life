@@ -86,11 +86,11 @@ body{font-family:var(--gothic);color:var(--ink);background:#E9EDEE;line-height:1
 .flow .c.hl .n,.flow .c.hl .m{color:#fff}
 
 /* ===== ワークのスライド（左に文、右に絵） ===== */
-.work .left{position:absolute;left:64px;top:56px;width:590px}
+.work .left{position:absolute;left:64px;top:0;bottom:0;width:590px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
 .work .stag{font-size:100px;color:var(--blue)}
-.work .title{font-size:38px;margin-top:22px}
-.work .sub{font-size:20px;color:var(--soft);margin-top:14px}
-.work .form{font-family:var(--mincho);font-weight:700;font-size:23px;line-height:1.7;color:var(--deep);margin-top:16px}
+.work .title{font-size:44px;margin-top:30px}
+.work .sub{font-size:22px;color:var(--soft);margin-top:20px}
+.work .form{font-family:var(--mincho);font-weight:700;font-size:24px;line-height:1.7;color:var(--deep);margin-top:24px}
 .work .steps{margin-top:32px}
 .work .plane{right:-70px;top:150px;width:660px;height:430px;transform:rotate(-5deg)}
 .work .photo{right:44px;top:170px;width:580px;transform:rotate(2deg)}
@@ -98,8 +98,7 @@ body{font-family:var(--gothic);color:var(--ink);background:#E9EDEE;line-height:1
 .work.flip .photo{transform:rotate(-2deg)}
 
 /* ワーク1・6：右に青い面と4つの言葉 */
-.lines .left{top:0;bottom:0;display:flex;flex-direction:column;justify-content:center}
-.lines .title{font-size:44px}
+
 .lines .plane{right:-90px;top:-70px;width:600px;height:880px;transform:rotate(4deg)}
 .lines .four{position:absolute;right:86px;top:0;bottom:0;width:360px;display:flex;flex-direction:column;justify-content:center;color:#fff}
 .lines .four small{font-size:20px;letter-spacing:.08em;opacity:.9}
@@ -239,11 +238,6 @@ body.present .helper{display:none}
   <div class="left">
     <span class="stag">WORK 2</span>
     <h2 class="title">心が動いた場面を書いて、<br>4人で話す</h2>
-    <div class="steps">
-      <div><b><small>ひとり</small>5<em>分</em></b>場面を書く</div>
-      <div><b><small>4人</small>12<em>分</em></b>1人3分で話す</div>
-      <div><b><small>全体</small>3<em>分</em></b>「これも旅だな」を聞く</div>
-    </div>
   </div>
   <div class="plane"></div>
   <img class="photo" src="images/c-tabi.jpg" alt="旅先で写真を撮る人と、地図を持つ旅する女性の絵">
@@ -256,11 +250,6 @@ body.present .helper{display:none}
     <span class="stag">WORK 3</span>
     <h2 class="title">場面を問いの形にして、<br>仲間の一言で書き換える</h2>
     <p class="form">なぜ私は、［いつ・どこで・誰といたとき］に、<br>［どう反応する］のか</p>
-    <div class="steps">
-      <div><b><small>ひとり</small>7<em>分</em></b>問いを書く</div>
-      <div><b><small>4人</small>10<em>分</em></b>「私なら」を1人1分で返す</div>
-      <div><b><small>ひとり</small>3<em>分</em></b>1語でも書き換える</div>
-    </div>
   </div>
   <div class="plane"></div>
   <img class="photo" src="images/c-toi.jpg" alt="ノートを開いて話す人と、旅する女性の絵">
@@ -273,10 +262,6 @@ body.present .helper{display:none}
     <span class="stag">WORK 4</span>
     <h2 class="title">書き換えた問いで、<br>来月試すことを決める</h2>
     <p class="sub">半日でできる大きさで、誰か1人と一緒に。</p>
-    <div class="steps">
-      <div><b><small>4人</small>15<em>分</em></b>誰と何を試せるか、一緒に考える</div>
-      <div><b><small>ひとり</small>5<em>分</em></b>誰と・何を・いつを書く</div>
-    </div>
   </div>
   <div class="plane"></div>
   <img class="photo" src="images/c-kyoso.jpg" alt="ノートパソコンを囲んで笑う2人と、旅する女性の絵">
@@ -358,10 +343,6 @@ body.present .helper{display:none}
   <div class="left">
     <span class="stag">WORK 6</span>
     <h2 class="title">最初に書いた4つを、<br>いまの言葉で書き直す</h2>
-    <div class="steps">
-      <div><b><small>ひとり</small>5<em>分</em></b>4つを書き直す</div>
-      <div><b><small>4人</small>10<em>分</em></b>変わった言葉、変わらなかった言葉</div>
-    </div>
   </div>
   <div class="plane"></div>
   <div class="four">
