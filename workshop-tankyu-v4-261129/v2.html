@@ -46,6 +46,15 @@ body{font-family:var(--gothic);color:var(--ink);background:#E9EDEE;line-height:1
 .title{font-family:var(--mincho);font-weight:700;letter-spacing:.03em;line-height:1.5}
 .photo{position:absolute;border:12px solid #fff;display:block}
 
+/* 旅的スタンス */
+.stance .pg{color:rgba(255,255,255,.7)}
+.stance .plane{right:-90px;top:-70px;width:330px;height:900px;transform:rotate(5deg)}
+.stance .head{position:absolute;left:72px;top:84px}
+.stance .head .t{font-family:var(--mincho);font-weight:800;font-size:64px;line-height:1.2;color:var(--blue);letter-spacing:.04em}
+.stance .head .s{font-family:var(--mincho);font-weight:700;font-size:28px;margin-top:18px;letter-spacing:.04em}
+.stance .row{position:absolute;left:72px;right:330px;top:356px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.stance .n{font-family:var(--mincho);font-weight:700;font-size:96px;line-height:1;color:var(--blue)}
+.stance .w{font-family:var(--mincho);font-weight:700;font-size:34px;margin-top:18px;white-space:nowrap;letter-spacing:.04em}
 /* 手順（誰が・何分・何をする） */
 .steps{display:grid;gap:16px}
 .steps div{display:flex;gap:22px;align-items:baseline;font-size:23px}
@@ -318,13 +327,28 @@ body.present .helper{display:none}
   <span class="pg">13</span>
 </section>
 
+<!-- ========== 旅的スタンス ========== -->
+<section class="slide stance">
+  <div class="plane"></div>
+  <div class="head">
+    <p class="t">旅的スタンス</p>
+    <p class="s">旅で身につき、POOLOが大切にする3つのこと</p>
+  </div>
+  <div class="row">
+    <div><p class="n">1</p><p class="w">自分ごと化する</p></div>
+    <div><p class="n">2</p><p class="w">自分で決める</p></div>
+    <div><p class="n">3</p><p class="w">面白がる</p></div>
+  </div>
+  <span class="pg">14</span>
+</section>
+
 <section class="slide def flip">
   <div class="plane"></div>
   <div class="term"><span class="w two">問い</span></div>
   <div class="body">
     <p>一言では答えが出ない文で、<br><em>「私」と場面が入っている</em>もの。</p>
   </div>
-  <span class="pg">14</span>
+  <span class="pg">15</span>
 </section>
 <section class="slide def flip">
   <div class="plane"></div>
@@ -335,7 +359,7 @@ body.present .helper{display:none}
       <div class="f"><span class="k">つくるための問い</span><p>［大切にしたいこと］を、<br>私は［どこで・誰と］<br><em>どうつくれるのか</em></p></div>
     </div>
   </div>
-  <span class="pg">15</span>
+  <span class="pg">16</span>
 </section>
 
 <section class="slide def">
@@ -344,7 +368,7 @@ body.present .helper{display:none}
   <div class="body">
     <p>問いを持って人と一緒にやってみて、<br>分かったことを<br><em>その人と分かち合う</em>こと。</p>
   </div>
-  <span class="pg">16</span>
+  <span class="pg">17</span>
 </section>
 
 <section class="slide def flip">
@@ -353,7 +377,7 @@ body.present .helper{display:none}
   <div class="body">
     <p>心が動く問いを自分で立て、<br>仲間と分かち合いながら、<br><em>自分で決めて動きつづける</em>こと。</p>
   </div>
-  <span class="pg">17</span>
+  <span class="pg">18</span>
 </section>
 
 <!-- ========== P17 POOLOの8ヶ月 ========== -->
@@ -368,7 +392,7 @@ body.present .helper{display:none}
     <div class="card"><img src="images/c-taiwa-plain.jpg" alt=""><p class="w">対話</p></div>
     <div class="card"><img src="images/c-kyoso-plain.jpg" alt=""><p class="w">共創</p></div>
   </div>
-  <span class="pg">18</span>
+  <span class="pg">19</span>
 </section>
 
 <!-- ========== P18 ワーク5 ========== -->
@@ -383,7 +407,7 @@ body.present .helper{display:none}
     <p>旅とは？</p><p>問いとは？</p><p>創るとは？</p><p>探究とは？</p>
     <span class="ver">v1.1</span>
   </div>
-  <span class="pg" style="color:rgba(255,255,255,.7)">19</span>
+  <span class="pg" style="color:rgba(255,255,255,.7)">20</span>
 </section>
 
 <!-- ========== P19 おわりの問い ========== -->
@@ -393,7 +417,7 @@ body.present .helper{display:none}
   <div class="body">
     <p class="q" style="font-size:52px">最近、時間を忘れて<br>夢中になっていることは<br>ありますか？</p>
   </div>
-  <span class="pg">20</span>
+  <span class="pg">21</span>
 </section>
 
 <p class="helper">F キーで発表用の表示（← → で移動、Esc で戻る）</p>
