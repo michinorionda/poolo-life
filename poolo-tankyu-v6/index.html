@@ -507,6 +507,10 @@ nav.toc .toc-h{margin:0 0 12px;font-size:13.5px;font-weight:700;letter-spacing:.
 nav.toc a{border-bottom:0;color:var(--ink);text-decoration:none;display:flex;gap:12px;align-items:baseline;line-height:1.6}
 nav.toc a:hover{color:var(--accent)}
 nav.toc .toc-n{font-family:var(--num);font-weight:500;color:var(--accent);font-size:14px;letter-spacing:.06em;flex:none;width:1.8em}
+nav.toc .toc-t{min-width:0}
+nav.toc .toc-k{display:block;font-size:12.5px;font-weight:700;letter-spacing:.1em;color:var(--sub);line-height:1.5}
+nav.toc .toc-t .ib{display:inline-block}
+@media (max-width:640px){nav.toc .toc-t{font-size:14px}}
 nav.toc .toc-pro{padding:10px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-weight:700}
 nav.toc ol.toc-main{list-style:none;margin:0;padding:0;columns:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}
 nav.toc ol.toc-main li{border-bottom:1px solid var(--line);min-width:0}
@@ -698,7 +702,7 @@ section>h2+.vision{margin:0 0 40px}
       <nav class="toc" aria-label="目次">
         <p class="toc-h">目次</p>
         <a class="toc-pro" href="#prologue"><span class="toc-n">00</span>プロローグ</a>
-        <ol class="toc-main"><li><a href="#origin"><span class="toc-n">01</span>POOLOの始まり</a></li><li><a href="#era"><span class="toc-n">02</span>なぜ、同じように迷う人が増えているのか</a></li><li><a href="#travel"><span class="toc-n">03</span>旅をしているとき、人は楽しそうに生きている</a></li><li><a href="#return"><span class="toc-n">04</span>帰ってから、旅の続きはどこで起きる？</a></li><li><a href="#method"><span class="toc-n">05</span>気づく・問いをつくる・実験する</a></li><li><a href="#happen"><span class="toc-n">06</span>8ヶ月で起きること</a></li><li><a href="#aim"><span class="toc-n">07</span>POOLOが目指すこと</a></li></ol>
+        <ol class="toc-main"><li><a href="#origin"><span class="toc-n">01</span><span class="toc-t"><span class="toc-k">原点</span><span class="ib">巡礼路で</span><span class="ib">「なぜ歩いているの？」に</span><span class="ib">答えられなかった</span></span></a></li><li><a href="#era"><span class="toc-n">02</span><span class="toc-t"><span class="toc-k">背景</span><span class="ib">仕事も生活も回っているのに、</span><span class="ib">「このままでいいのか」が</span><span class="ib">消えない</span></span></a></li><li><a href="#travel"><span class="toc-n">03</span><span class="toc-t"><span class="toc-k">旅の捉え方</span><span class="ib">旅をしているとき、</span><span class="ib">人は楽しそうに生きている</span></span></a></li><li><a href="#return"><span class="toc-n">04</span><span class="toc-t"><span class="toc-k">帰ってから</span><span class="ib">旅の続きは、</span><span class="ib">帰ってきた毎日で起きる</span></span></a></li><li><a href="#method"><span class="toc-n">05</span><span class="toc-t"><span class="toc-k">探究のしかた</span><span class="ib">気づく・問いをつくる・</span><span class="ib">実験するを、</span><span class="ib">仲間と回す</span></span></a></li><li><a href="#happen"><span class="toc-n">06</span><span class="toc-t"><span class="toc-k">8ヶ月の変化</span><span class="ib">30歳のAさんの8ヶ月と、</span><span class="ib">卒業生6人のいま</span></span></a></li><li><a href="#aim"><span class="toc-n">07</span><span class="toc-t"><span class="toc-k">目指す世界</span><span class="ib">豊かさ＝納得×つながり。</span><span class="ib">ご機嫌な世の中へ</span></span></a></li></ol>
         <div class="toc-end"><a href="#axis">おわりに：答えの出ない問いを持ちつづける</a></div>
       </nav>
     </header>
