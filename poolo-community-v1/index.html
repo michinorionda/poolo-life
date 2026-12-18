@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>あたらしい旅の学校POOLO（ポーロ）のコミュニティ論</title>
+<meta name="description" content="POOLOはコミュニティをつくることを目的にしていません。一人ひとりが自分のやってみたいことに本気で取り組んだ結果として、仲間ができあがってきました。7年の実際の場面と、うまくいかなかったこと、積み上げてきたことをまとめました。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://michinorionda.github.io/poolo-life/poolo-community-v1/">
+<meta property="og:title" content="あたらしい旅の学校POOLO（ポーロ）のコミュニティ論">
+<meta property="og:description" content="POOLOはコミュニティをつくることを目的にしていません。一人ひとりが自分のやってみたいことに本気で取り組んだ結果として、仲間ができあがってきました。7年の実際の場面と、うまくいかなかったこと、積み上げてきたことをまとめました。">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="POOLO LIFE">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="あたらしい旅の学校POOLO（ポーロ）のコミュニティ論">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&family=Shippori+Mincho+B1:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@400;700&display=swap">
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#F9F9F9,#0F1A1E); --paper:light-dark(#FFFFFF,#14232A); --ink:light-dark(#1F2A2E,#E6EEF0);
+  --sub:light-dark(#5E6E73,#9DB0B5); --line:light-dark(#DDE5E8,#2A3D44);
+  --accent:light-dark(#189BBC,#4FC0DC); --deep:light-dark(#0D5F73,#8ED6E8); --proc:light-dark(#F1F8FA,#18303A);
+  --st1:light-dark(#BFE4ED,#24505E); --st2:light-dark(#8ECFE0,#2F6B7C);
+  --band:#0D5F73; --on-band:#FFFFFF;
+  --tent:light-dark(#A8640F,#E2A85A); --tent-bg:light-dark(#FBF3E6,#2E2416);
+  --ja:"Zen Kaku Gothic New","Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;
+  --num:"Jost","Zen Kaku Gothic New",sans-serif;
+  --title:"Shippori Mincho B1","Zen Old Mincho","Hiragino Mincho ProN",serif;
+  --mincho:"Zen Old Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
+}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--ja);font-size:16.5px;line-height:1.9;overflow-x:clip}
+a{color:var(--deep)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* 冒頭の帯 */
+.hero{background:var(--band);color:var(--on-band);padding:44px 20px 0}
+.hero .in{max-width:920px;margin:0 auto}
+.hero .meta{font-family:var(--num);font-size:14px;letter-spacing:.04em;opacity:.85;margin:0 0 10px}
+.hero h1{font-family:var(--title);font-weight:600;font-size:clamp(30px,5.4vw,46px);line-height:1.3;letter-spacing:.04em;margin:0 0 12px;text-wrap:balance;word-break:auto-phrase}
+.hero .sub1{font-family:var(--mincho);font-size:clamp(17px,2.4vw,21px);line-height:1.8;margin:0 0 26px;opacity:.95;word-break:auto-phrase;text-wrap:balance}
+.hero svg{display:block;width:100%;height:auto;max-width:920px;margin:0 auto}
+.hero .hn{fill:#FFFFFF}.hero .hl{stroke:#8ED6E8;stroke-width:1.4;fill:none;opacity:.8}
+.hero .hr{fill:none;stroke:#FFFFFF;stroke-width:1.2;opacity:.55}
+.hero .hlb{fill:#FFFFFF;font-size:13px;font-family:var(--ja);opacity:.9}
+
+.wrap{max-width:920px;margin:0 auto;padding:0 16px}
+.sheet{background:var(--paper);border:1px solid var(--line);border-top:0;padding:40px clamp(18px,5vw,56px) 56px}
+
+/* パートの切り替え */
+.parts{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 30px}
+.parts a{flex:1 1 220px;display:block;border:1px solid var(--line);padding:14px 18px;text-decoration:none;color:var(--ink);background:var(--paper)}
+.parts a:hover{border-color:var(--accent)}
+.parts b{display:block;font-size:17px}
+.parts span{display:block;font-size:14px;color:var(--sub);line-height:1.6}
+
+.part-h{font-family:var(--title);font-weight:600;font-size:clamp(24px,4.4vw,32px);letter-spacing:.04em;line-height:1.4;margin:0 0 6px;padding-top:18px;border-top:3px solid var(--ink)}
+.part-lead{color:var(--sub);font-size:15px;margin:0 0 26px;max-width:44em}
+
+/* 構成案の表 */
+.plan{border-top:1px solid var(--ink)}
+.plan-row{display:grid;grid-template-columns:3em minmax(0,1.1fr) minmax(0,1fr) minmax(0,.9fr);gap:6px 18px;padding:16px 0;border-bottom:1px solid var(--line);font-size:14.5px;line-height:1.75}
+.plan-row.head{font-size:13px;color:var(--sub);font-weight:700;padding:10px 0}
+.plan-row .no{font-family:var(--title);font-size:24px;line-height:1.2;color:var(--accent)}
+.plan-row h4{font-size:16px;margin:0 0 4px;line-height:1.55}
+.plan-row p{margin:0}
+.plan-row .src{color:var(--sub);font-size:13.5px}
+.plan-row .fg{display:inline-block;font-size:13px;color:var(--deep);border:1px solid var(--st2);padding:0 7px;margin:0 4px 4px 0;line-height:1.7}
+@media(max-width:720px){
+ .plan-row{grid-template-columns:2.4em minmax(0,1fr)}
+ .plan-row.head{display:none}
+ .plan-row>div:nth-child(n+3){grid-column:2}
+}
+.decide{list-style:none;margin:10px 0 0;padding:0;counter-reset:d;border-top:1px solid var(--ink)}
+.decide li{counter-increment:d;display:grid;grid-template-columns:2.2em minmax(0,1fr);padding:12px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.decide li::before{content:counter(d);font-family:var(--num);color:var(--tent);font-weight:500;font-size:18px;line-height:1.6}
+.decide b{display:block}
+.decide span{color:var(--sub);font-size:14.5px}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;color:var(--tent);background:var(--tent-bg);padding:0 6px;margin:0 3px;line-height:1.7;vertical-align:1px;white-space:nowrap}
+
+/* 本文 */
+.toc{border:1px solid var(--line);padding:16px 22px;margin:0 0 10px}
+.toc ol{list-style:none;margin:0;padding:0;columns:2;column-gap:28px}
+.toc li{break-inside:avoid;padding:3px 0;font-size:15px;line-height:1.6;display:flex;gap:10px}
+.toc .tn{font-family:var(--num);color:var(--accent);font-weight:500;flex:none;width:1.6em}
+.toc a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
+@media(max-width:640px){.toc ol{columns:1}}
+section{padding-top:62px}
+h2{font-family:var(--title);font-size:clamp(23px,5.6vw,31px);line-height:1.5;letter-spacing:.04em;margin:0 0 6px;font-weight:600;text-wrap:balance;word-break:auto-phrase}
+h2 .n{color:var(--accent);font-weight:500;font-size:1.2em;margin-right:12px}
+.lbl{font-size:13.5px;color:var(--accent);font-weight:700;letter-spacing:.08em;margin:0 0 4px}
+h3{font-size:18px;line-height:1.55;margin:40px 0 10px;font-weight:700;text-wrap:balance;word-break:auto-phrase}
+p{margin:0 0 14px}
+.prose{max-width:42em}
+.note{color:var(--sub);font-size:14px;max-width:44em}
+blockquote{margin:18px 0;padding:4px 0 4px 18px;border-left:2px solid var(--accent);font-family:var(--mincho);font-size:17px;line-height:2;color:var(--deep);max-width:38em}
+blockquote cite{display:block;font-family:var(--ja);font-style:normal;font-size:13.5px;color:var(--sub);margin-top:4px}
+.who{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ink);margin:8px 0 20px}
+.who>div{padding:12px 14px 12px 0;border-bottom:1px solid var(--line);font-size:14.5px;line-height:1.7}
+.who>div+div{padding-left:14px;border-left:1px solid var(--line)}
+.who b{display:block;font-size:15.5px}
+@media(max-width:640px){.who{grid-template-columns:1fr}.who>div+div{padding-left:0;border-left:0}}
+
+/* 図 */
+.fig{margin:28px 0 10px;overflow-x:auto}
+.fig svg{display:block;width:100%;max-width:780px;min-width:560px;margin:0 auto;height:auto}
+.cap{text-align:center;color:var(--sub);font-size:14px;margin:8px auto 0;max-width:40em}
+svg text{font-family:var(--ja)}
+.t-ink{fill:var(--ink)}.t-sub{fill:var(--sub)}.t-acc{fill:var(--accent)}.t-deep{fill:var(--deep)}.t-w{fill:#FFFFFF}
+.f-paper{fill:var(--paper)}.f-proc{fill:var(--proc)}.f-st1{fill:var(--st1)}.f-st2{fill:var(--st2)}.f-acc{fill:var(--accent)}.f-band{fill:var(--band)}
+.s-line{stroke:var(--line)}.s-acc{stroke:var(--accent)}.s-ink{stroke:var(--ink)}.s-sub{stroke:var(--sub)}
+.nofill{fill:none}
+
+/* 比べる行 */
+.cmp{border-top:1px solid var(--ink);margin:18px 0 8px}
+.cmp-row{display:grid;grid-template-columns:7em minmax(0,1fr) minmax(0,1fr);gap:6px 16px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15.5px;line-height:1.7}
+.cmp-row.head{font-size:13.5px;color:var(--sub);font-weight:700}
+.cmp-row .k{font-weight:700}
+.cmp-row .b{color:var(--sub)}
+.cmp-row .a{background:var(--proc);padding:0 10px;font-weight:500}
+@media(max-width:560px){.cmp-row{grid-template-columns:5em minmax(0,1fr) minmax(0,1fr);font-size:14.5px}}
+
+ol.five{list-style:none;margin:14px 0 18px;padding:0;counter-reset:f;border-top:1px solid var(--ink)}
+ol.five li{counter-increment:f;display:grid;grid-template-columns:2.4em minmax(0,1fr);gap:2px 4px;padding:13px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+ol.five li::before{content:counter(f);font-family:var(--num);color:var(--accent);font-weight:500;font-size:20px;line-height:1.4}
+ol.five b{display:block;font-size:16.5px}
+
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--line);margin:18px 0 10px}
+.two>div{padding:18px}
+.two>div+div{border-left:1px solid var(--line);background:var(--proc)}
+.two h4{margin:0 0 8px;font-size:16px}
+.two ul{margin:0;padding-left:1.2em;font-size:15px;line-height:1.85}
+@media(max-width:600px){.two{grid-template-columns:1fr}.two>div+div{border-left:0;border-top:1px solid var(--line)}}
+
+.lessons{border-top:1px solid var(--ink);margin:16px 0}
+.lesson{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:6px 22px;padding:16px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.8}
+.lesson h4{font-size:16.5px;margin:0 0 4px;line-height:1.55}
+.lesson .when{font-family:var(--num);font-size:13px;color:var(--accent);font-weight:500;display:block}
+.lesson .lrn{background:var(--proc);padding:10px 14px}
+.lesson .lrn b{display:block;font-size:13px;color:var(--deep)}
+.lesson p{margin:0}
+@media(max-width:640px){.lesson{grid-template-columns:1fr}}
+
+.ladder{list-style:none;margin:18px 0 8px;padding:0;display:grid;gap:8px}
+.ladder li{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:4px 16px;align-items:start;padding:12px 16px;border:1px solid var(--line);font-size:15px;line-height:1.75}
+.ladder li:nth-child(1){margin-right:18%;}
+.ladder li:nth-child(2){margin:0 12% 0 6%}
+.ladder li:nth-child(3){margin:0 6% 0 12%}
+.ladder li:nth-child(4){margin-left:18%;background:var(--proc);border-color:var(--st2)}
+.ladder b{font-size:16.5px;color:var(--deep)}
+.ladder b small{display:block;font-family:var(--num);font-weight:500;font-size:12.5px;color:var(--accent)}
+@media(max-width:600px){.ladder li{grid-template-columns:1fr;margin:0!important}}
+
+.qs{list-style:none;margin:10px 0 6px;background:var(--band);color:#fff;padding:30px clamp(20px,4vw,40px) 26px;display:grid;gap:22px}
+.qs .qn{font-family:var(--num);font-weight:500;letter-spacing:.06em;font-size:22px;color:#F8E854;line-height:1}
+.qs p{margin:6px 0 0;font-family:var(--mincho);font-size:clamp(18px,2.6vw,22px);line-height:1.8;word-break:auto-phrase;text-wrap:balance}
+.draft-end{margin-top:50px;border-top:1px solid var(--line);padding-top:18px;color:var(--sub);font-size:14px}
+
+/* v2で足したもの */
+.tline{border-left:2px solid var(--st2);margin:22px 0 10px 8px;padding-left:22px}
+.tline>div{position:relative;padding:0 0 18px}
+.tline>div::before{content:"";position:absolute;left:-30px;top:.55em;width:12px;height:12px;border-radius:50%;background:var(--paper);border:2px solid var(--accent)}
+.tline .yr{font-family:var(--num);font-weight:500;color:var(--accent);font-size:14px;display:block;line-height:1.5}
+.tline b{display:block;font-size:16.5px;line-height:1.6}
+.tline p{margin:2px 0 0;font-size:15px;line-height:1.8;max-width:40em}
+.tline .now::before{background:var(--accent)}
+.scene{margin:36px 0 26px;padding:0;background:none;border:0;max-width:none}
+.scene .sh{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;border-top:1px solid var(--ink);padding-top:12px;margin:0 0 14px}
+.scene .pl{font-family:var(--title);font-size:20px;font-weight:600;color:var(--ink);line-height:1.5}
+.scene .dt{font-family:var(--num);font-size:13px;color:var(--sub);letter-spacing:.04em}
+.scene p{font-size:16.5px;line-height:1.95;margin:0 0 12px;max-width:40em}
+.scene p:last-child{margin:0}
+.keep{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:1px solid var(--ink);margin:16px 0}
+.keep>div{padding:14px 14px 14px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.75}
+.keep>div:nth-child(even){padding-left:14px;border-left:1px solid var(--line)}
+.keep b{display:block;font-size:16px}
+@media(max-width:600px){.keep{grid-template-columns:1fr}.keep>div:nth-child(even){padding-left:0;border-left:0}}
+.flow{border-top:1px solid var(--ink);margin:6px 0 20px}
+.flow-row{display:grid;grid-template-columns:3em minmax(0,1fr) minmax(0,1.1fr);gap:4px 18px;padding:14px 0;border-bottom:1px solid var(--line);font-size:14.5px;line-height:1.75}
+.flow-row .no{font-family:var(--title);font-size:22px;color:var(--accent);line-height:1.3}
+.flow-row h4{margin:0 0 2px;font-size:16px;line-height:1.55}
+.flow-row p{margin:0}
+.flow-row .ep{color:var(--sub);font-size:13.5px}
+.flow-row .ep i{font-style:normal;font-size:12px;color:var(--tent);background:var(--tent-bg);padding:0 4px;margin-left:3px;white-space:nowrap}
+@media(max-width:720px){.flow-row{grid-template-columns:2.4em minmax(0,1fr)}.flow-row>div:nth-child(3){grid-column:2}}
+.arc{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 22px;font-size:14px}
+.arc span{border:1px solid var(--st2);padding:4px 10px;color:var(--deep);background:var(--paper)}
+.arc span.on{background:var(--band);color:#fff;border-color:var(--band)}
+</style>
+</head>
+<body>
+
+<header class="hero">
+ <div class="in">
+  <p class="meta">2026.12.18</p>
+  <h1>あたらしい旅の学校<br>POOLO（ポーロ）のコミュニティ論</h1>
+  <p class="sub1">コミュニティは、つくろうとしてできるものではない。<br>一人ひとりが動いた結果として、できあがってくる。</p>
+ </div>
+ <svg viewBox="0 0 920 250" role="img" aria-label="ひとりずつの小さな輪が、線でつながりあっている図">
+  <g id="heroNet"></g>
+ </svg>
+</header>
+
+<div class="wrap">
+<div class="sheet">
+
+<section id="draft">
+
+<p class="lbl">はじめに</p>
+<div class="prose">
+<p>こんにちは、みっちーです。POOLO（POOLO LIFE）は、旅が好きな大人が8ヶ月かけて、講義と旅と仲間との対話を通じて、自分のやってみたいことを見つけて試していく学校です。この記事では、コミュニティの側から、そこに集まった一人ひとりのあいだで何が起きているのかを書きます。</p>
+<p>先にひとつ書いておくと、POOLOはコミュニティをつくることを目的にしていません。運営が用意しているのは、旅と講義と合宿、そして問いを交わす時間です。そこで一人ひとりが自分のやってみたいことに本気で取り組むうちに、一緒に動く仲間ができていく。あとから振り返ると、それがコミュニティになっている。2019年から7年、この順番で起きることを何度も見てきました。</p>
+<p>実際にあった場面をできるだけたくさん入れています。うまくいかなかったことや、まだ答えの出ていないことも残しました。</p>
+</div>
+<div class="who">
+ <div><b>POOLOの卒業生</b>8ヶ月で出会った仲間を思い出しながら</div>
+ <div><b>運営チームやゲストのみなさん</b>場をつくる側として、考え方をそろえるために</div>
+ <div><b>コミュニティをつくっている人</b>POOLOのうまくいかなかった話も含めて、参考に</div>
+</div>
+
+<nav class="toc" aria-label="目次">
+ <ol>
+  <li><span class="tn">01</span><a href="#c1">運営が企画していない旅に、20人が集まった</a></li>
+  <li><span class="tn">02</span><a href="#c2">コミュニティづくりを目的にしない</a></li>
+  <li><span class="tn">03</span><a href="#c3">恵比寿のシェアハウスと、砂漠のお祭り</a></li>
+  <li><span class="tn">04</span><a href="#c4">身近な人には話しにくい迷いがある</a></li>
+  <li><span class="tn">05</span><a href="#c5">関係は、一緒に過ごす時間の中で深まる</a></li>
+  <li><span class="tn">06</span><a href="#c6">運営は「やってください」と言わない</a></li>
+  <li><span class="tn">07</span><a href="#c7">自由は、順番に渡す</a></li>
+  <li><span class="tn">08</span><a href="#c8">公園のベンチにいる人</a></li>
+  <li><span class="tn">09</span><a href="#c9">7年でうまくいかなかったこと</a></li>
+  <li><span class="tn">10</span><a href="#c10">7年で積み上げてきたもの（ケーススタディ）</a></li>
+  <li><span class="tn">11</span><a href="#c11">帰ってくる場所があるから、また出かけられる</a></li>
+  <li><span class="tn">12</span><a href="#c12">与え合う関係が、あちこちにある世の中へ</a></li>
+  <li><span class="tn">Q</span><a href="#cq">おわりに：3つの問い</a></li>
+ </ol>
+</nav>
+
+<!-- 01 -->
+<section id="c1">
+<p class="lbl">場面から</p>
+<h2><span class="n">1</span>運営が企画していない旅に、<br>20人が集まった</h2>
+
+<div class="scene">
+ <p class="sh"><span class="pl">山梨県丹波山村</span><span class="dt">2026年5月</span></p>
+ <p>ゴールデンウィーク、POOLO11期のメンバー25人ほどが、山梨県の丹波山村に1泊2日で出かけた。人口約500人、関東でいちばん小さいと言われる村だ。案内したのは、この村で働いている11期のメンバー。ほとんど話したことのない人ばかりの旅で、参加した一人は、出発の前は不安しかなかったという。</p>
+ <p>ところが行ってみると、本音で語り合える仲間がたくさんいた。旅のあとにその人が書いたnoteには、「第二の学校とはこういうものなのだろうか」という一文がある。</p>
+</div>
+
+<div class="scene">
+ <p class="sh"><span class="pl">長野県阿智村</span><span class="dt">2026年夏</span></p>
+ <p>6月の合宿のあと、長野県南部の阿智村へ20人が向かった。阿智村は、11期のあるメンバーの地元だ。そのメンバーは「阿智村に行きたい」という声を前から何人かに聞いていて、構想もしていたけれど、いつ始めるか迷っていた。そこへ別のメンバーが自分でSlackのチャンネルを立ち上げ、企画が動き出した。</p>
+ <p>当日の進行は地元のメンバーが持ち、自由時間の過ごし方やキャンプ場での取り仕切りは、ほかのメンバーに任せた。実家に仲間が20人泊まり、ラフティングで水を掛け合った。企画したメンバーがいちばん嬉しかったのは、参加した何人かから届いた「気を使わずに自分らしくいれた旅だった」という声だった。</p>
+</div>
+
+<div class="prose">
+<p>どちらの旅も、運営は企画していない。言い出したのも、チャンネルを立てたのも、宿を決めたのもメンバーだ。こういう旅は毎期いくつも生まれていて、12期でも、11月に広島の鞆の浦へ、12月に韓国の釜山へ、メンバーの企画で出かけている。</p>
+<p>この記事で書きたいのは、こうした旅がなぜ生まれるのか、そのために運営は何をして、何をしないようにしているのか、ということだ。</p>
+</div>
+</section>
+
+<!-- 02 -->
+<section id="c2">
+<p class="lbl">この記事でいちばん言いたいこと</p>
+<h2><span class="n">2</span>コミュニティづくりを目的にしない</h2>
+<div class="prose">
+<p>2019年に1期を始めたとき、僕の仮説は「メンバー同士が深くつながれば何かが生まれる」だった。全員が初めましての約200人のために、つながる仕組みをたくさん用意した。少人数のグループ、趣味で集まる部活やサークル、属性の近い人が集まるクラス。</p>
+<p>つながりは、想像以上の速さで生まれた。開始から1ヶ月で部活とサークルが88個でき、200人の学校でこの数かと、数えた僕のほうが驚いた。Slackは無料版だったので、1ヶ月たつと古いメッセージが消えていき、運営はメンバーに謝ることになった。</p>
+<p>ところが3ヶ月たったころ、「学ぶことと創ることが少なくて、自分の身になっていない」という声が届いた。たしかに、時間のほとんどが遊ぶことに使われていて、このままでは仲良しサークルで終わってしまう。講座の前後やSlackで何度も呼びかけたけれど、200人の流れはなかなか変わらなかった。</p>
+</div>
+
+<div class="scene">
+ <p class="sh"><span class="pl">千葉の学校</span><span class="dt">2019〜2020年</span></p>
+ <p>流れを変えたのは、運営の呼びかけより、あるメンバーが言い出した企画だった。千葉の学校を借り、自治体も巻き込んで、運動会と学園祭を開く。関わったメンバーは50人近く。台風で一度延期しながらも、2020年1月に開催した。メンバーだけで企画した学園祭は、運営の僕から見ても、ただただ最高だった。</p>
+ <p>この企画のあと、1期のあちこちで「一緒に何かをつくる」動きが増えていった。メンバーの顔を覚えるアプリを作った人、増えすぎた部活を整理した人、メンタルケアの「保健室」を開いた人、1年の最後にまとめのサイトを作った人。誰も、運営から頼まれてはいなかった。</p>
+</div>
+
+<div class="prose">
+<p>1期で僕が学んだのは、つながること自体を目的にすると、関係は仲良しのところで止まりやすいということだ。関係が深まったのは、一緒につくりたいものができて、その準備でぶつかったり助け合ったりしたときだった。</p>
+</div>
+<blockquote>コミュニティは目的ではなく結果である<cite>2025年11月のツイートから</cite></blockquote>
+<div class="prose">
+<p>POOLOで「いい仲間ができた」と話す人の話を聞くと、たいてい、その人が本気で何かに取り組んだ話が先にある。運営がつくれるのはコミュニティそのものより、一人ひとりが本気になれる条件のほうだ。</p>
+</div>
+
+<div class="fig">
+ <svg viewBox="0 0 780 300" role="img" aria-label="運営が用意するもの、一人ひとりが動く、一緒につくる、の順に進んだ結果としてコミュニティができる。運営からコミュニティへの直接の矢印は、直接はつくれないとして点線になっている。">
+  <defs><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent)"/></marker></defs>
+  <rect x="10" y="110" width="160" height="100" class="f-paper s-line" stroke-width="1.5"/>
+  <text x="90" y="140" text-anchor="middle" class="t-acc" font-size="12.5" font-weight="700">運営が用意する</text>
+  <text x="90" y="166" text-anchor="middle" class="t-ink" font-size="14">旅・講義・合宿</text>
+  <text x="90" y="188" text-anchor="middle" class="t-ink" font-size="14">問いを交わす時間</text>
+  <rect x="210" y="110" width="160" height="100" class="f-paper s-line" stroke-width="1.5"/>
+  <text x="290" y="140" text-anchor="middle" class="t-acc" font-size="12.5" font-weight="700">一人ひとりが</text>
+  <text x="290" y="166" text-anchor="middle" class="t-ink" font-size="14">やってみたいことに</text>
+  <text x="290" y="188" text-anchor="middle" class="t-ink" font-size="14">本気で取り組む</text>
+  <rect x="410" y="110" width="160" height="100" class="f-proc s-acc" stroke-width="1.5"/>
+  <text x="490" y="140" text-anchor="middle" class="t-acc" font-size="12.5" font-weight="700">仲間と</text>
+  <text x="490" y="166" text-anchor="middle" class="t-ink" font-size="14">一緒に企画し、</text>
+  <text x="490" y="188" text-anchor="middle" class="t-ink" font-size="14">ぶつかり、助け合う</text>
+  <rect x="610" y="104" width="160" height="112" class="f-band"/>
+  <text x="690" y="142" text-anchor="middle" class="t-w" font-size="12.5" font-weight="700">結果として</text>
+  <text x="690" y="170" text-anchor="middle" class="t-w" font-size="17" font-weight="700">コミュニティ</text>
+  <text x="690" y="194" text-anchor="middle" class="t-w" font-size="12.5">あとから付く名前</text>
+  <line x1="172" y1="160" x2="206" y2="160" class="s-acc" stroke-width="2" marker-end="url(#ah2)"/>
+  <line x1="372" y1="160" x2="406" y2="160" class="s-acc" stroke-width="2" marker-end="url(#ah2)"/>
+  <line x1="572" y1="160" x2="606" y2="160" class="s-acc" stroke-width="2" marker-end="url(#ah2)"/>
+  <path d="M90 104 C 90 30, 690 30, 690 98" class="nofill s-sub" stroke-width="1.4" stroke-dasharray="4 6"/>
+  <text x="390" y="40" text-anchor="middle" class="t-sub" font-size="13">運営がコミュニティを直接つくろうとしても、できない</text>
+  <text x="390" y="252" text-anchor="middle" class="t-sub" font-size="13">1期では、つながる仕組みだけを先に増やし、仲良しサークルで止まりかけた</text>
+ </svg>
+ <p class="cap">コミュニティができあがるまでの順番。運営がつくれるのは、左の箱まで。</p>
+</div>
+</section>
+
+<!-- 03 -->
+<section id="c3">
+<p class="lbl">原点</p>
+<h2><span class="n">3</span>恵比寿のシェアハウスと、<br>砂漠のお祭り</h2>
+<div class="prose">
+<p>この順番を最初に学んだのは、POOLOを始める前に住んでいたシェアハウスだった。2012年から2018年まで、恵比寿の一軒家で男13人で暮らしていた。住人のほとんどが世界一周を経験していて、していないのは僕ともう1人だけ。その1人は「世界一周の時代は終わりだ」と言って、砂漠を250km走るマラソンに2回出ていた。</p>
+<p>パーティーをやりたいねと誰かが言えば、ひとりが3人ずつ友達を誘い、39人が集まった。卓球をしたいねと話せば、みんなで卓球台を割り勘で買い、そのまま卓球大会が始まった。コミュニティをつくろうと思って暮らしていた住人は、たぶん1人もいない。先にあったのは「パーティーをやりたい」「卓球をしたい」で、一緒にやった回数だけ、互いが何を大切にしているかを知っていった。</p>
+</div>
+
+<div class="fig">
+ <svg viewBox="0 0 780 210" role="img" aria-label="住人13人が、それぞれ3人ずつ友達を誘うと、39人の友達が集まる">
+  <g id="houseDots"></g>
+  <text x="20" y="42" class="t-ink" font-size="14" font-weight="700">住人13人</text>
+  <text x="20" y="118" class="t-sub" font-size="13.5">ひとり3人ずつ誘うと</text>
+  <text x="20" y="190" class="t-ink" font-size="14" font-weight="700">友達39人のパーティーに</text>
+ </svg>
+ <p class="cap">恵比寿のシェアハウスで起きていたこと。ひとりで呼べるのは3人でも、13人いれば39人になる。</p>
+</div>
+
+<div class="prose">
+<p>同じ2012年の夏、会社員のまま、アメリカの砂漠で開かれるお祭り「バーニングマン」へ行った。掲げられていたのは「No Spectators（傍観者であるな）」という言葉だ。お金が使えない1週間、数万人の参加者が必要なものを持ち寄り、見返りを求めずに与え合って暮らしていた。観客として何かを見せてもらう人は、そこにはいない。全員がつくる側にいた。</p>
+<p>2019年にPOOLOを始めたとき思い描いていたのは、この2つを合わせた場所で、学びの要素を加えた共同生活のようなものだった。</p>
+</div>
+</section>
+
+<!-- 04 -->
+<section id="c4">
+<p class="lbl">なぜ、仲間と話すのか</p>
+<h2><span class="n">4</span>身近な人には、<br>話しにくい迷いがある</h2>
+<div class="prose">
+<p>POOLOに来る人の多くは、「このままでいいのか」という迷いをひとりで抱えている。周りに人がいないわけではない。12期のコミュニティマネージャーが、それでも話しにくい理由を2つに分けて書いてくれた。ひとつは、話しても揺さぶりが起きないこと。仕事やプライベートで一緒にいる人とは、だんだん価値観が似てくる。もうひとつは、話したくても話せないこと。同僚に「この仕事を続けるか迷っている」とは言いにくいし、地元の友人に「結婚より先に試したいことがある」とも言いにくい。本音を話すと、いまの関係が変わってしまうかもしれないからだ。</p>
+</div>
+
+<div class="cmp">
+ <div class="cmp-row head"><div></div><div>身近な人</div><div>POOLOの仲間</div></div>
+ <div class="cmp-row"><div class="k">価値観</div><div class="b">似てきている</div><div class="a">年齢も仕事も住む場所も違う人が多い</div></div>
+ <div class="cmp-row"><div class="k">利害</div><div class="b">仕事や暮らしでつながっている</div><div class="a">仕事の損得でつながっていない</div></div>
+ <div class="cmp-row"><div class="k">本音を話すと</div><div class="b">いまの関係が変わる心配がある</div><div class="a">関係を気にせず、迷いのまま話せる</div></div>
+</div>
+<p class="cap">迷いを話す相手として、身近な人とPOOLOの仲間を比べた。</p>
+
+<div class="prose">
+<p>11期は、20代前半から30代後半までの44人だった。臨床検査技師、フリーランスの編集者、営業、村の地域おこしの仕事をしている人。10期には医師も教員も会社の経営者もいた。属性はできるだけばらばらなほうがいいと思っている。似た人ばかりが集まると、話しても揺さぶりが起きない場に戻ってしまうからだ。</p>
+<p>一方で、価値観はPOOLOが大切にしている3つのスタンスでそろえている。目の前のことを面白がる、自分のことは自分で決める、受け取ったものを周りにお裾分けする、の3つだ。自分とまったく違う人の話に揺さぶられても、それを面白がって受け取れるのは、このスタンスを共有しているからだ。</p>
+</div>
+
+<div class="fig">
+ <svg viewBox="0 0 780 400" role="img" aria-label="横軸が属性のばらつき、縦軸が価値観のそろい方。右上の、価値観がそろっていて属性がばらばらなマスがPOOLOの目指すところ。">
+  <line x1="150" y1="350" x2="740" y2="350" class="s-ink" stroke-width="1.2"/>
+  <line x1="150" y1="350" x2="150" y2="30" class="s-ink" stroke-width="1.2"/>
+  <text x="740" y="378" text-anchor="end" class="t-sub" font-size="13">属性がばらばら →</text>
+  <text x="150" y="378" class="t-sub" font-size="13">属性が似ている</text>
+  <text x="140" y="44" text-anchor="end" class="t-sub" font-size="13">価値観が</text>
+  <text x="140" y="62" text-anchor="end" class="t-sub" font-size="13">そろう ↑</text>
+  <rect x="160" y="40" width="284" height="148" class="f-paper s-line" stroke-width="1.5"/>
+  <text x="178" y="76" class="t-ink" font-size="16" font-weight="700">気の合う仲間うち</text>
+  <text x="178" y="104" class="t-sub" font-size="13">居心地はいいが、</text>
+  <text x="178" y="124" class="t-sub" font-size="13">話しても揺さぶりは起きにくい</text>
+  <rect x="452" y="40" width="284" height="148" class="f-proc s-acc" stroke-width="2"/>
+  <text x="470" y="76" class="t-deep" font-size="16" font-weight="700">POOLOが目指すところ</text>
+  <text x="470" y="104" class="t-ink" font-size="13">違う人の話に揺さぶられ、</text>
+  <text x="470" y="124" class="t-ink" font-size="13">それを面白がって受け取れる</text>
+  <rect x="160" y="196" width="284" height="148" class="f-paper s-line" stroke-width="1.5"/>
+  <text x="178" y="232" class="t-ink" font-size="16" font-weight="700">いつもの職場</text>
+  <text x="178" y="260" class="t-sub" font-size="13">同じ業界・同じ年代で、</text>
+  <text x="178" y="280" class="t-sub" font-size="13">大切にしていることは人それぞれ</text>
+  <rect x="452" y="196" width="284" height="148" class="f-paper s-line" stroke-width="1.5"/>
+  <text x="470" y="232" class="t-ink" font-size="16" font-weight="700">誰でも入れる広場</text>
+  <text x="470" y="260" class="t-sub" font-size="13">出会いは多いが、</text>
+  <text x="470" y="280" class="t-sub" font-size="13">続ける理由をつくりにくい</text>
+ </svg>
+ <p class="cap">価値観のそろい方と属性のばらつきで、場を4つに分けた。4つのマスの名前は仮のもの。</p>
+</div>
+
+<div class="prose">
+<p>この先については、まだ考えている途中だ。2026年6月、札幌で開かれた地方創生のカンファレンスで「共異体」という言葉に出会った。理念や価値観を共有する共同体に対して、「異なるものが、それぞれ異なるままの状態で共存する」あり方を指す言葉だという。共感できない相手とも、同じ場にいられること。POOLOがどの違いまでを同じ場に置けるのか、答えはまだ出ていない。</p>
+</div>
+</section>
+
+<!-- 05 -->
+<section id="c5">
+<p class="lbl">つながり方</p>
+<h2><span class="n">5</span>関係は、一緒に過ごす時間の中で<br>深まる</h2>
+<div class="prose">
+<p>つながる入口は、軽い「好き」でいい。POOLOに来る人の多くは旅が好きで、最初の会話はたいてい「どこに行ったことがある？」から始まる。ただ、好きなものが同じというだけの関係は、話題が尽きると続きにくい。続くのは、その先で「なぜ好きなのか」を聞き合ったときだ。同じ旅好きでも、絶景を見たい人、知らない人と話したい人、ひとりになる時間がほしい人がいて、なぜ好きかを話すと、その人が何を大切にしているかが見えてくる。</p>
+</div>
+
+<div class="fig">
+ <svg viewBox="0 0 780 330" role="img" aria-label="入口は好きでつながり、なぜ好きかを聞き合うと価値観で深まる。楽しいを共有する友達から、苦楽を共にする仲間へ。">
+  <rect x="20" y="30" width="300" height="118" class="f-paper s-line" stroke-width="1.5"/>
+  <text x="40" y="60" class="t-acc" font-size="13" font-weight="700">入口</text>
+  <text x="40" y="88" class="t-ink" font-size="19" font-weight="700">好きでつながる</text>
+  <text x="40" y="116" class="t-sub" font-size="13.5">旅が好き、お酒が好き、</text>
+  <text x="40" y="136" class="t-sub" font-size="13.5">写真が好き</text>
+  <rect x="460" y="30" width="300" height="118" class="f-proc s-acc" stroke-width="1.5"/>
+  <text x="480" y="60" class="t-acc" font-size="13" font-weight="700">深まる</text>
+  <text x="480" y="88" class="t-ink" font-size="19" font-weight="700">価値観で深める</text>
+  <text x="480" y="116" class="t-sub" font-size="13.5">知らない人と話したいから、</text>
+  <text x="480" y="136" class="t-sub" font-size="13.5">予定どおりが苦手だから</text>
+  <line x1="330" y1="89" x2="446" y2="89" class="s-acc" stroke-width="2"/>
+  <path d="M446 82 L458 89 L446 96 Z" class="f-acc"/>
+  <text x="390" y="78" text-anchor="middle" class="t-deep" font-size="13.5" font-weight="700">なぜ好き？</text>
+  <rect x="20" y="190" width="300" height="110" class="f-paper s-line" stroke-width="1.5"/>
+  <text x="40" y="226" class="t-ink" font-size="19" font-weight="700">友達</text>
+  <text x="40" y="256" class="t-sub" font-size="13.5">楽しいを共有する</text>
+  <text x="40" y="276" class="t-sub" font-size="13.5">つながり</text>
+  <rect x="460" y="190" width="300" height="110" class="f-proc s-acc" stroke-width="1.5"/>
+  <text x="480" y="226" class="t-ink" font-size="19" font-weight="700">仲間</text>
+  <text x="480" y="256" class="t-sub" font-size="13.5">苦楽を共にする</text>
+  <text x="480" y="276" class="t-sub" font-size="13.5">つながり</text>
+  <line x1="330" y1="245" x2="446" y2="245" class="s-acc" stroke-width="2"/>
+  <path d="M446 238 L458 245 L446 252 Z" class="f-acc"/>
+  <text x="390" y="234" text-anchor="middle" class="t-deep" font-size="13.5" font-weight="700">迷いや弱さを話す</text>
+ </svg>
+ <p class="cap">上の段は、何でつながるか。下の段は、どんな関係になるか。</p>
+</div>
+
+<h3>1on1と他己紹介</h3>
+<div class="prose">
+<p>8ヶ月の最初の時期、POOLOでは1on1をすすめている。グループでは聞けないことも、1対1なら聞ける。11期のあるメンバーは、キックオフから3週間で、運営も含めて28人と1on1をした。人数を数え直した本人が、自分に「どんだけ喋りたいねん」とつっこんでいる。10期には、1on1を10時間続けた人もいて、運営のあいだで「狂気だけど、すごくいい」と話題になった。</p>
+<p>1on1のあとには、話を聞いた相手をほかの仲間に紹介する他己紹介をしている。これも、もとは運営がつくった制度ではない。1期のはじめ、メンバーの顔と名前を覚えるアプリを作ったメンバーが、長文の他己紹介を自分から書き始めた。紹介文を読んだ人が、紹介された相手に連絡する。そうやってつながりが増えていくのを見て、運営があとから制度にした。自分で自分を語るのが苦手な人も、誰かに紹介してもらえば輪に入りやすい。</p>
+</div>
+
+<h3>合宿の夜</h3>
+<div class="scene">
+ <p class="sh"><span class="pl">神奈川県葉山町　12期の合宿</span><span class="dt">2026年10月</span></p>
+ <p>オンラインでしか会っていなかった人と、初対面なのに「わーー！」とハイタッチをした。画面越しに人となりを知っていたから、初めましてなのに初めて会った気がしない。1日目の夜は、暗くなった屋上で同期のギターに合わせてみんなで歌った。2日目、合宿が午前で終わったあと、あるメンバーが初めて自分で企画したビーチクリーンには20人ちょっとが来た。そのあと数人で森戸海岸に残り、夕焼けを見て、寝そべって星を見た。</p>
+ <p>この合宿には「パックマンルール」があった。何人かで輪になって話すときは、1人分入れる隙間を空けておく。その1人分の隙間があれば、あとから来た人もすぐ輪に入れて、ひとりぼっちになる人が出ない。</p>
+</div>
+
+<div class="prose">
+<p>僕は、友達は楽しいを共有するつながりで、仲間は苦楽を共にするつながりだと考えている。ここでいう苦は、自分の内側を見せる苦しさのことで、弱さや迷い、うまくいかなさを人に話すことを指している。合宿の夜に輪になって話すのも、うまくいかなかった実験の話まで仲間にするのも、そこで友達が仲間になっていくからだ。</p>
+</div>
+</section>
+
+<!-- 06 -->
+<section id="c6">
+<p class="lbl">自律分散</p>
+<h2><span class="n">6</span>運営は「やってください」と<br>言わない</h2>
+<div class="prose">
+<p>POOLOは、1期から自律分散の形をとっている。メンバーが自分でやりたいことを見つけ、仲間に声をかけ、自分たちで決めて動く。運営が全員に同じことを指示するのは、講義や合宿のような決まった予定に限っている。</p>
+<p>この形は、TABIPPOから持ち込んだものだ。TABIPPOは代表も強い権限を持たない、一人ひとりが自分で決めて動く会社としてつくってきた。2018年には全社合宿で「ティール組織を目指す」と決め、僕も勉強会に通った。POOLOを始めるとき、運営の形もそのまま取り入れた。</p>
+</div>
+<blockquote>コミュニティ全体では「これをやってください」というスタイルではなくて、メンバーがやりたいと思えるように焚きつけることが求められる。<cite>2020年8月のnoteから</cite></blockquote>
+<div class="prose">
+<p>7年のあいだに、メンバーが自分で始めたことを並べると、こうなる。</p>
+</div>
+
+<div class="tline">
+ <div><span class="yr">2019　1期</span><b>開始1ヶ月で部活・サークルが88個。千葉の学校で学園祭</b><p>顔を覚えるアプリ、メンタルケアの「保健室」、まとめのサイトも、メンバーが自分で作った。</p></div>
+ <div><span class="yr">2020〜2021　2期</span><b>37都道府県の120人が、互いの地元を訪ね合う</b><p>佐賀の釣り好き、福岡でスナックをやっている人、大阪のワイン好き、新潟の日本酒好きに会いに行く「人を巡る旅」が生まれた。</p></div>
+ <div><span class="yr">2021〜2022　3期</span><b>地元の山梨で企画したら、約40人が来てくれた</b><p>「これもやっていいんや」と思った別のメンバーが、九州でも旅を企画した。</p></div>
+ <div><span class="yr">2023〜2025</span><b>参加者が、次の期のコミュニティマネージャーに</b><p>2023年8月にPOOLOに参加したある卒業生は、2024年10月にPOOLO LOCALの、2025年3月にPOOLO LIFEのコミュニティマネージャーになった。体験会の進行も、卒業生が担っている。</p></div>
+ <div><span class="yr">2026　11期</span><b>丹波山村に約25人、阿智村に20人</b><p>リレーマラソンには13人が集まり、福島への「大人の修学旅行」も実行まで進んだ。卒業記念のグッズも有志が作った。</p></div>
+ <div class="now"><span class="yr">2026　12期</span><b>チームはメンバーが自分たちで組む</b><p>第1・第2タームのチームは運営が組んだ。11月、第3タームのチームはメンバー自身が組むと決めた。鞆の浦と釜山への旅も、メンバーの企画で動いている。</p></div>
+ <div class="now"><span class="yr">2025〜　COMMONS</span><b>毎月1人が、企画と運営を担う</b><p>統括が本業でしばらく抜けることになり、毎月1人のメンバーに定例会や勉強会の企画と運営を任せる「月間チャレンジャー」を始めた。</p></div>
+</div>
+<p class="cap">メンバーが自分で始めたことの年表。運営が頼んだものは入れていない。</p>
+
+<div class="prose">
+<p>一つの企画を見た誰かが「これもやっていいんだ」と思い、次の企画を始める。POOLOのラジオに出てくれた3期の卒業生によると、そうやって「じゃあ俺もやろう」が重なっていき、ある時期に一気に企画が増えるのだという。阿智村の旅も、地元のメンバーが迷っているところに、別のメンバーがチャンネルを立てたところから動き出している。</p>
+<p>運営も、この流れの外にいるわけではない。POOLOは慶應義塾の福沢諭吉記念文明塾に影響を受けてつくった学校で、福沢諭吉の言葉に「半学半教」がある。教える人と学ぶ人を分けずに、互いに学び合うという意味だ。運営も、メンバーが始めたことに巻き込まれ、そこから学ぶ側でいたいと思っている。</p>
+</div>
+</section>
+
+<!-- 07 -->
+<section id="c7">
+<p class="lbl">自律分散の難しさ</p>
+<h2><span class="n">7</span>自由は、順番に渡す</h2>
+<div class="prose">
+<p>ここまで読むと、運営は何もしなくていいように見えるかもしれない。けれど、自律分散は放っておいて育つものではなかった。1期を運営していた2020年の初めは、そのことにいちばん悩んでいた。</p>
+</div>
+<blockquote>何もしなくて『自律』が育つことってたぶんない。意図して作るもの<cite>2020年1月のツイートから</cite></blockquote>
+<blockquote>ちゃんと組織をデザインしないとただの無法地帯にもなっちゃう<cite>2020年2月のツイートから</cite></blockquote>
+<div class="prose">
+<p>このころ、1期と2期で自由の渡し方を何度も間違えていた。1期は部活やサークルに人数の上限を決めていなかったので、どれも30人、40人と膨らみ、一つひとつの企画が重くなりすぎた。自律分散という運営の形を最初に説明しきれず、「組織の改善は主催がやること」と、主催と参加者をはっきり分けて批判されたこともある。2期では、序盤にチームのビジョンや活動を自由に決めてもらったところ、うまくはまったチームもあれば、まとまる前に崩れたチームもあった。1年間をまるごと「自由に活動して下さい」と任されると、多くの人は結局なにもできずに終わってしまう。2期を終えて、いちばん身にしみたことだった。</p>
+<p>いまは、自由を渡す順番を決めている。</p>
+</div>
+
+<div class="fig">
+ <svg viewBox="0 0 780 330" role="img" aria-label="自由を渡す3段の階段。1段目は関係をつくる、2段目は小さく任せる、3段目は大きく任せる。1期と2期は、いきなり3段目から始めてつまずいた。">
+  <rect x="30" y="220" width="230" height="80" class="f-paper s-line" stroke-width="1.5"/>
+  <rect x="270" y="150" width="230" height="150" class="f-proc s-line" stroke-width="1.5"/>
+  <rect x="510" y="80" width="240" height="220" class="f-st1"/>
+  <text x="46" y="246" class="t-acc" font-size="12.5" font-weight="700">1　関係をつくる</text>
+  <text x="46" y="270" class="t-ink" font-size="13.5">運営が組んだチームで、</text>
+  <text x="46" y="290" class="t-ink" font-size="13.5">1on1と他己紹介</text>
+  <text x="286" y="176" class="t-acc" font-size="12.5" font-weight="700">2　小さく任せる</text>
+  <text x="286" y="200" class="t-ink" font-size="13.5">合宿のチャレンジ企画、</text>
+  <text x="286" y="220" class="t-ink" font-size="13.5">チームで旅を企画する</text>
+  <text x="526" y="106" class="t-deep" font-size="12.5" font-weight="700">3　大きく任せる</text>
+  <text x="526" y="130" class="t-ink" font-size="13.5">チームを自分たちで組む、</text>
+  <text x="526" y="150" class="t-ink" font-size="13.5">有志の旅、卒業制作、</text>
+  <text x="526" y="170" class="t-ink" font-size="13.5">COMMONSの企画</text>
+  <path d="M60 200 C 120 40, 420 30, 560 64" class="nofill s-sub" stroke-width="1.4" stroke-dasharray="4 6"/>
+  <text x="140" y="74" class="t-sub" font-size="12.5">1期・2期は、いきなり3段目から始めてつまずいた</text>
+ </svg>
+ <p class="cap">自由を渡す順番。12期では、11月に3段目（チームを自分たちで組む）に進んだ。</p>
+</div>
+
+<div class="prose">
+<p>自由を渡したあとも、運営が持ち続けているものがある。</p>
+</div>
+<div class="keep">
+ <div><b>場で使う言葉</b>3つのスタンス（面白がる・自分で決める・お裾分け）は、講義でも合宿でもくり返し使う。</div>
+ <div><b>予定の骨組み</b>約2週間に1回の講義、合宿、最終発表。メンバーの企画は、この骨組みのあいだで生まれる。</div>
+ <div><b>困ったときの手順</b>誰が、どの基準で、どう伝えるか。9章に書く失敗のあと、困る前に決めておくことにした。</div>
+ <div><b>偶然が起きる余白</b>予定を全部埋めない。「なぜ起こったのかは説明ができる。ただ、いつ起こるかは分からない」（2026年4月の週報）。</div>
+</div>
+</section>
+
+<!-- 08 -->
+<section id="c8">
+<p class="lbl">輪の外にいる人</p>
+<h2><span class="n">8</span>公園のベンチにいる人</h2>
+<div class="prose">
+<p>メンバー発の企画が増えるほど、それに乗れない人も出てくる。企画を次々に動かす人もいれば、話を聞きに来るだけの人も、仕事が忙しくてしばらく顔を出せない人もいる。</p>
+<p>僕は、いいコミュニティを公園にたとえてきた。思いきり遊べる広場があり、その周りに座って眺められるベンチがある。熱い所とそうでない所が同じ場所にあっていいというのは、2020年から変わらない考えだ。全員が全力で走っていなくていい。ベンチに座っている人も、公園にいる一人だ。</p>
+</div>
+
+<div class="fig">
+ <svg viewBox="0 0 780 380" role="img" aria-label="公園の見取り図。真ん中の広場で企画を動かす人、周りの小道で話を聞きに来る人、端のベンチでしばらく休んでいる人。ベンチと広場のあいだを行き来する矢印。">
+  <rect x="20" y="20" width="740" height="340" rx="28" class="f-proc"/>
+  <ellipse cx="390" cy="190" rx="250" ry="130" class="nofill" stroke="var(--st2)" stroke-width="22" opacity=".55"/>
+  <ellipse cx="390" cy="190" rx="150" ry="72" class="f-paper s-acc" stroke-width="1.5"/>
+  <g id="parkPeople"></g>
+  <text x="390" y="168" text-anchor="middle" class="t-deep" font-size="15" font-weight="700">広場</text>
+  <text x="390" y="234" text-anchor="middle" class="t-sub" font-size="13">企画を動かす人</text>
+  <text x="390" y="342" text-anchor="middle" class="t-sub" font-size="13">小道：話を聞きに来る人、ときどき参加する人</text>
+  <g id="parkTrees"></g>
+  <rect x="58" y="160" width="16" height="64" rx="3" class="f-st2"/>
+  <circle cx="90" cy="180" r="7" class="f-acc" opacity=".55"/>
+  <rect x="706" y="160" width="16" height="64" rx="3" class="f-st2"/>
+  <circle cx="690" cy="205" r="7" class="f-acc" opacity=".55"/>
+  <text x="56" y="252" class="t-ink" font-size="14" font-weight="700">ベンチ</text>
+  <text x="56" y="272" class="t-sub" font-size="12.5">しばらく休んでいる人</text>
+  <text x="724" y="252" text-anchor="end" class="t-ink" font-size="14" font-weight="700">ベンチ</text>
+  <text x="724" y="272" text-anchor="end" class="t-sub" font-size="12.5">眺めている人</text>
+  <path d="M104 176 C 160 130, 200 140, 236 162" class="nofill s-acc" stroke-width="1.6" stroke-dasharray="5 5"/>
+  <path d="M236 162 l-11 -1 l5 9 z" class="f-acc"/>
+  <text x="150" y="128" class="t-acc" font-size="12.5">ある日、戻ってくる</text>
+ </svg>
+ <p class="cap">公園のどこにいるかで、関わり方の濃淡を描いた。どこにいても、公園にいる一人。</p>
+</div>
+
+
+<div class="prose">
+<p>ベンチから広場に戻ってくる人もいる。2期のあるメンバーは、仕事が重なって参加できなくなり、「今更だけど果たして参加してもいいのかな」と迷っていた。背中を押したのは、後半から頑張ろうと宣言した別のメンバーの姿で、自分のペースで続ければいいと思えた。周りのメンバーも、途中から戻ってきた人をあたたかく迎えた。</p>
+<p>12期には、楽しそうな輪に「いーれーて！！」と言えなかった人もいる。みんな楽しそうで、自分だけ寂しくなり、気持ちが冷めていく。その人はその流れを一つずつ言葉にしたあと、ぼけーっとしている自分でも受け入れて面白がってくれる仲間がいる、というところにたどり着いた。</p>
+<p>人が「ここにいていい」と感じるのは、素の自分でいられて、肯定が積み重なり、自分も何かに参加したという手応えがあるときだと思う。そして、関わり方の濃淡が許されていること。運営がつくれるのは、それが起きやすい条件までで、ベンチから広場に戻るかどうかは、本人と、そのとき隣にいた仲間が決めている。</p>
+</div>
+</section>
+
+<!-- 09 -->
+<section id="c9">
+<p class="lbl">難しさ</p>
+<h2><span class="n">9</span>7年でうまくいかなかったこと</h2>
+<div class="prose">
+<p>7章の自由の渡し方のほかにも、うまくいかなかったことはたくさんある。とくに覚えているものを3つ挙げる。</p>
+</div>
+<div class="lessons">
+ <div class="lesson">
+  <div><span class="when">2期（2020〜2021年）</span><h4>かかる時間を伝えていなかった</h4><p>120人で12万件以上のSlackの投稿が飛び交った期だった。その一方で、ゼミや講義にどれくらい時間を使えばいいのか分からないという声が多く、予想以上に時間がかかって離れてしまった人もいた。</p></div>
+  <div class="lrn"><b>学んだこと</b>入る前に、かかる時間の目安と、8ヶ月の最後に何をするかを伝えておく。</div>
+ </div>
+ <div class="lesson">
+  <div><span class="when">1期から毎期</span><h4>誰も取り残さないと決めたあと、誰に時間を使うか</h4><p>1期は、意欲の高い人が求めることに運営の時間を使いすぎた。2期は「誰も取り残されない世界を作る」を1年の合言葉にしたが、周りを気づかうことに力を使いすぎたメンバーもいた。</p></div>
+  <div class="lrn"><b>学んだこと</b>答えは出ていない。関わり方の濃淡を許すことと、運営の時間の配分は、毎期考え直している。</div>
+ </div>
+ <div class="lesson">
+  <div><span class="when">ある期</span><h4>止める手順を決めていなかった</h4><p>特定のメンバーと関わりたくない、という声が複数の人から運営に届いた。けれど、誰がどの基準でどう伝えるかを決めていなかったので、運営はすぐに動けなかった。そのあいだに、周りのメンバーが少しずつ離れていった。</p></div>
+  <div class="lrn"><b>学んだこと</b>開かれた場には、悪意のない寂しさも持ち込まれる（徳谷柿次郎さん「人生の孤独を持ち込むな」）。困ったときの手順は、困る前に決めて、はじめに全員に伝えておく。</div>
+ </div>
+</div>
+
+<h3>優しさは、怖さから来ていないか</h3>
+<div class="prose">
+<p>3つ目の話を書きながら、自分の優しさについても考えた。</p>
+</div>
+<blockquote>コミュニティを形成しながら、多くの人に来て欲しいと思うと、どうしても優しさを正義にしてしまう。<cite>2026年2月のツイートから</cite></blockquote>
+<div class="prose">
+<p>以前、著名なゲストへの講義の依頼を見送ったことがある。「今の参加者にはレベルが高すぎる」と、運営で話し合って決めた。参加者を守るつもりだったけれど、いま思えば、参加者のためという名目の甘えだったのかもしれない。怖さから来る優しさで場のハードルを下げ続けると、あえて難しいことに挑みたい人から離れていき、POOLOが大切にしてきた考え方も少しずつ薄れていく。</p>
+<p>寄り添うことは大切にしたい。そのうえで、相手に合わせて考え方を曲げることはしない。この線をどこに引くかは、運営チームでいまも話し続けている。</p>
+</div>
+</section>
+
+<!-- 10 -->
+<section id="c10">
+<p class="lbl">ケーススタディ</p>
+<h2><span class="n">10</span>7年で積み上げてきたもの</h2>
+<div class="prose">
+<p>1期と2期のあと、これからコミュニティをつくりたい人に向けて、2本の振り返りを公開した。2020年6月の「感謝と還元。」と、2021年7月の「2年間の振り返り＆ケーススタディ」で、うまくいったことと一緒に、残った課題も挙げてある。この章では、そこに書いた課題に、その後の期でどう答えてきたかを並べる。POOLOをひとつの例として、コミュニティをつくる人の参考になればと思う。</p>
+</div>
+<div class="fig">
+ <svg viewBox="0 0 780 380" role="img" aria-label="時期ごとに、新しく足したことが一段ずつ上に積み上がっていく図。原体験の一緒につくる、旅大学の500回の場づくり、1期の部活の人数上限、2期の1on1と他己紹介、3〜10期の卒業生が運営に、11期の困ったときの手順、12期のチームを自ら組む、COMMONSの毎月1人が企画。">
+  <rect x="10" y="300" width="92" height="27" class="f-band"/>
+  <text x="56.0" y="318" text-anchor="middle" class="t-w" font-size="10.5" font-weight="700">一緒につくる</text>
+  <text x="56.0" y="350" text-anchor="middle" class="t-acc" font-size="12" font-family="Jost,sans-serif">2012〜</text>
+  <text x="56.0" y="368" text-anchor="middle" class="t-ink" font-size="12.5" font-weight="700">原体験</text>
+  <rect x="106" y="300" width="92" height="27" class="f-st1" opacity=".55"/>
+  <rect x="106" y="270" width="92" height="27" class="f-band"/>
+  <text x="152.0" y="288" text-anchor="middle" class="t-w" font-size="10.5" font-weight="700">500回の場づくり</text>
+  <text x="152.0" y="350" text-anchor="middle" class="t-acc" font-size="12" font-family="Jost,sans-serif">2015〜</text>
+  <text x="152.0" y="368" text-anchor="middle" class="t-ink" font-size="12.5" font-weight="700">旅大学</text>
+  <rect x="202" y="300" width="92" height="27" class="f-st1" opacity=".55"/>
+  <rect x="202" y="270" width="92" height="27" class="f-st1" opacity=".55"/>
+  <rect x="202" y="240" width="92" height="27" class="f-band"/>
+  <text x="248.0" y="258" text-anchor="middle" class="t-w" font-size="10.5" font-weight="700">部活の人数上限</text>
+  <text x="248.0" y="350" text-anchor="middle" class="t-acc" font-size="12" font-family="Jost,sans-serif">2019</text>
+  <text x="248.0" y="368" text-anchor="middle" class="t-ink" font-size="12.5" font-weight="700">1期</text>
+  <rect x="298" y="300" width="92" height="27" class="f-st1" opacity=".55"/>
+  <rect x="298" y="270" width="92" height="27" class="f-st1" opacity=".55"/>
+  <rect x="298" y="240" width="92" height="27" class="f-st1" opacity=".55"/>
+  <rect x="298" y="210" width="92" height="27" class="f-band"/>
+  <text x="344.0" y="228" text-anchor="middle" class="t-w" font-size="10.5" font-weight="700">1on1と他己紹介</text>
+  <text x="344.0" y="350" text-anchor="middle" class="t-acc" font-size="12" font-family="Jost,sans-serif">2020</text>
+  <text x="344.0" y="368" text-anchor="middle" class="t-ink" font-size="12.5" font-weight="700">2期</text>
+  <rect x="394" y="300" width="92" height="27" class="f-st1" opacity=".55"/>
+  <rect x="394" y="270" width="92" height="27" class="f-st1" opacity=".55"/>
+  <rect x="394" y="240" width="92" height="27" class="f-st1" opacity=".55"/>
+  <rect x="394" y="210" width="92" height="27" class="f-st1" opacity=".55"/>
+  <rect x="394" y="180" width="92" height="27" class="f-band"/>
+  <text x="440.0" y="198" text-anchor="middle" class="t-w" font-size="10.5" font-weight="700">卒業生が運営に</text>
+  <text x="440.0" y="350" text-anchor="middle" class="t-acc" font-size="12" font-family="Jost,sans-serif">2021〜</text>
+  <text x="440.0" y="368" text-anchor="middle" class="t-ink" font-size="12.5" font-weight="700">3〜10期</text>
+  <rect x="490" y="300" width="92" height="27" class="f-st1" opacity=".55"/>
+  <rect x="490" y="270" width="92" height="27" class="f-st1" opacity=".55"/>
+  <rect x="490" y="240" width="92" height="27" class="f-st1" opacity=".55"/>
+  <rect x="490" y="210" width="92" height="27" class="f-st1" opacity=".55"/>
+  <rect x="490" y="180" width="92" height="27" class="f-st1" opacity=".55"/>
+  <rect x="490" y="150" width="92" height="27" class="f-band"/>
+  <text x="536.0" y="168" text-anchor="middle" class="t-w" font-size="10.5" font-weight="700">困ったときの手順</text>
+  <text x="536.0" y="350" text-anchor="middle" class="t-acc" font-size="12" font-family="Jost,sans-serif">2026</text>
+  <text x="536.0" y="368" text-anchor="middle" class="t-ink" font-size="12.5" font-weight="700">11期</text>
+  <rect x="586" y="300" width="92" height="27" class="f-st1" opacity=".55"/>
+  <rect x="586" y="270" width="92" height="27" class="f-st1" opacity=".55"/>
+  <rect x="586" y="240" width="92" height="27" class="f-st1" opacity=".55"/>
+  <rect x="586" y="210" width="92" height="27" class="f-st1" opacity=".55"/>
+  <rect x="586" y="180" width="92" height="27" class="f-st1" opacity=".55"/>
+  <rect x="586" y="150" width="92" height="27" class="f-st1" opacity=".55"/>
+  <rect x="586" y="120" width="92" height="27" class="f-band"/>
+  <text x="632.0" y="138" text-anchor="middle" class="t-w" font-size="10.5" font-weight="700">チームを自ら組む</text>
+  <text x="632.0" y="350" text-anchor="middle" class="t-acc" font-size="12" font-family="Jost,sans-serif">2026</text>
+  <text x="632.0" y="368" text-anchor="middle" class="t-ink" font-size="12.5" font-weight="700">12期</text>
+  <rect x="682" y="300" width="92" height="27" class="f-st1" opacity=".55"/>
+  <rect x="682" y="270" width="92" height="27" class="f-st1" opacity=".55"/>
+  <rect x="682" y="240" width="92" height="27" class="f-st1" opacity=".55"/>
+  <rect x="682" y="210" width="92" height="27" class="f-st1" opacity=".55"/>
+  <rect x="682" y="180" width="92" height="27" class="f-st1" opacity=".55"/>
+  <rect x="682" y="150" width="92" height="27" class="f-st1" opacity=".55"/>
+  <rect x="682" y="120" width="92" height="27" class="f-st1" opacity=".55"/>
+  <rect x="682" y="90" width="92" height="27" class="f-band"/>
+  <text x="728.0" y="108" text-anchor="middle" class="t-w" font-size="10.5" font-weight="700">毎月1人が企画</text>
+  <text x="728.0" y="350" text-anchor="middle" class="t-acc" font-size="12" font-family="Jost,sans-serif">2025〜</text>
+  <text x="728.0" y="368" text-anchor="middle" class="t-ink" font-size="12.5" font-weight="700">COMMONS</text>
+  <text x="20" y="34" class="t-sub" font-size="13">濃い段が、その時期に新しく足したこと。前の時期に足したことは、下の段として続いている。</text>
+ </svg>
+ <p class="cap">7年で積み上げてきたもの。どの時期も、前の期でうまくいかなかったことから次の一段を足してきた。</p>
+</div>
+<h3>設計の土台にしたもの</h3>
+<div class="prose">
+<p>2019年にPOOLOを設計したとき、参考にしたモデルが3つある。チェスター・バーナードの組織の3要素（共通目的、コミュニケーション、協働の意志）、『学習する組織』の3つの力、そしてティール組織の「自主経営、全体性、進化する目的」。どれにも共通して書かれていたのが、目的の大切さだった。このコミュニティはどこに向かうのか、なぜ存在するのか。運営の形には、TABIPPOがすでに近い形で動いていた自律分散を選んだ。</p>
+<p>もうひとつ、マサチューセッツ工科大学のダニエル・キム教授の「成功循環モデル」も土台にしている。結果の質を上げるには、まず関係の質を上げるところから始める、という考え方だ。1期を「メンバー同士が深くつながれば何かが生まれる」という仮説で始めたのは、このモデルがあったからだ。</p>
+</div>
+
+<h3>「共に学び、共に遊び、共に創る」のうち、創るが足りなかった</h3>
+<div class="prose">
+<p>POOLOは1期から「共に学び、共に遊び、共に創る」を共創の3原則にしてきた。学ぶと創るだけでは息苦しいので、オフィスの雑談のような余白として遊ぶを入れている。2章に書いたとおり、1期は3ヶ月で遊ぶに偏った。1期を終えて残った課題のひとつが「創るを増やすこと」で、次の期では、運営からも創るきっかけを出し続け、少人数で動ける設計にすると決めた。</p>
+<p>その後の期で足してきたのは、ほとんどがこの課題への答えだった。いまは8ヶ月のタームごとに、チームで何かをつくる課題があり、12期ではZINE作りもあった。卒業後も、COMMONSでは毎月1人のメンバーが企画と運営を担っている。</p>
+</div>
+
+<h3>振り返りに書いた課題と、その後</h3>
+<div class="cmp">
+ <div class="cmp-row head"><div>書いた年</div><div>振り返りに書いた課題</div><div>その後に変えたこと</div></div>
+ <div class="cmp-row"><div class="k">2020</div><div class="b">部活やプロジェクトに人数の上限がなく、どれも30〜40人に膨らんだ</div><div class="a">少人数のチームで動く形にした</div></div>
+ <div class="cmp-row"><div class="k">2020</div><div class="b">序盤に、自律分散という運営の形を説明しきれなかった</div><div class="a">自由を渡す順番を決めた（7章）</div></div>
+ <div class="cmp-row"><div class="k">2020</div><div class="b">約50回の講義どうしのつながりが見えにくかった</div><div class="a">2期から、数回の講義をひとまとまりのゼミにした</div></div>
+ <div class="cmp-row"><div class="k">2021</div><div class="b">序盤に自由度の高い課題を出して、まとまる前に崩れたチームがあった</div><div class="a">最初のチームは運営が組む。12期では第3タームでメンバーが自分たちで組んだ</div></div>
+ <div class="cmp-row"><div class="k">2021</div><div class="b">かかる時間の目安と、1年のゴールを伝えていなかった</div><div class="a">いまは期間を8ヶ月にし、最後の発表までの流れを入る前に伝えている</div></div>
+ <div class="cmp-row"><div class="k">2021</div><div class="b">「誰も取り残さない」を掲げ、周りを気づかうことに力を使いすぎた人がいた</div><div class="a">関わり方の濃淡を許す（8章）</div></div>
+ <div class="cmp-row"><div class="k">2026</div><div class="b">困ったときに、誰がどう動くかを決めていなかった</div><div class="a">困る前に手順を決め、はじめに全員に伝える（9章）</div></div>
+</div>
+<p class="cap">2020年と2021年のnote、2026年の運営の記録から。書いた年は、課題に気づいた年。</p>
+
+<h3>変えていないこと</h3>
+<div class="prose">
+<p>7年で変えていないのは、最初の関係づくりを小さく濃くすることだ。2期を終えてメンバーに聞くと、最初のチームのメンバーといまもいちばん仲がいい、という人が多かった。1on1と他己紹介を序盤に置いているのも、最初のチームを運営が組むのも、このためだ。</p>
+</div>
+
+<h3>数字で見る7年</h3>
+<div class="tline">
+ <div><span class="yr">2015〜2019</span><b>旅大学として、4年で500回以上のイベントとワークショップ</b><p>POOLOを始める前に、場のつくり方を試し続けた期間。</p></div>
+ <div><span class="yr">2019</span><b>1期 約200人（社会人7割、学生3割）</b><p>渋谷のTABIPPOのオフィスを中心に、オフラインで1年間。</p></div>
+ <div><span class="yr">2020〜2021</span><b>2期 120人、37都道府県</b><p>オンライン中心。Slackの投稿は12万件以上、SNSの口コミは1,200件、メンバーが書いたnoteは360本以上。</p></div>
+ <div><span class="yr">2026</span><b>11期 44人、12期</b><p>8ヶ月のPOOLO LIFE。</p></div>
+ <div class="now"><span class="yr">2026</span><b>旅の学校の卒業生は1,000人を超えた</b><p>期を超えて集まるPOOLO COMMONSには、いま約30人。</p></div>
+</div>
+</section>
+
+<!-- 11 -->
+<section id="c11">
+<p class="lbl">8ヶ月のあと</p>
+<h2><span class="n">11</span>帰ってくる場所があるから、<br>また出かけられる</h2>
+<div class="prose">
+<p>旅は、帰ってくる場所があって初めて終えられるし、次の旅も始められる。2020年にそう書いてから、POOLOにとっての「帰ってくる場所」を考えてきた。8ヶ月が終わると、約2週間に1回の講義も、チームの予定もなくなる。8ヶ月で始めたことが卒業後も続くかどうかは、会う人と予定があるかで大きく変わる。</p>
+<p>2025年11月に、期を超えて通年で参加できるコミュニティ「POOLO COMMONS」を始めた。POOLOが気になっている人が気軽に入れる入口で、卒業生が関わり続けられる場所でもある。いまは約30人で、毎月ひとつ、自分ひとりならやらないことに挑戦し、感じたことをシェアし合っている。</p>
+</div>
+
+<div class="scene">
+ <p class="sh"><span class="pl">COMMONSのメンバーが開いた企画</span><span class="dt">2026年</span></p>
+ <p>湘南でのサーフィン体験、神田のボードゲーム会、11期の卒業生が日本橋で開いた1日店長、東京駅に集まってサイコロで行き先を決める「ぶらりサイコロ旅」、朝の皇居ラン、渋谷のピックルボール。12月はSlackでアドベントカレンダーが続いている。</p>
+ <p>並べてみると企画に統一感はなく、メンバーの一人は、それがむしろCOMMONSの良さだという。新年会もメンバーが企画していて、公式のイベントにはせず、居酒屋の飲み会くらいの気軽さでSlackで声をかけている。運営が話し合っているのは、それを「どう手伝うか」だ。</p>
+</div>
+
+<div class="fig">
+ <svg viewBox="0 0 780 330" role="img" aria-label="説明会・体験会から8ヶ月、卒業を経てPOOLO COMMONSへ。COMMONSからは、気になる人が8ヶ月に入り、卒業生は次の期や旅に関わる。">
+  <defs>
+   <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent)"/></marker>
+  </defs>
+  <rect x="20" y="120" width="150" height="76" class="f-paper s-line" stroke-width="1.5"/>
+  <text x="95" y="152" text-anchor="middle" class="t-ink" font-size="15" font-weight="700">説明会・体験会</text>
+  <text x="95" y="176" text-anchor="middle" class="t-sub" font-size="12.5">進行は卒業生も担う</text>
+  <rect x="230" y="104" width="190" height="108" class="f-band"/>
+  <text x="325" y="146" text-anchor="middle" class="t-w" font-size="16" font-weight="700">POOLOの8ヶ月</text>
+  <text x="325" y="170" text-anchor="middle" class="t-w" font-size="12.5" opacity=".9">（POOLO LIFE）</text>
+  <text x="325" y="192" text-anchor="middle" class="t-w" font-size="12.5" opacity=".9">1期あたり約50人</text>
+  <rect x="480" y="104" width="280" height="108" class="f-proc s-acc" stroke-width="2"/>
+  <text x="620" y="146" text-anchor="middle" class="t-deep" font-size="16" font-weight="700">POOLO COMMONS</text>
+  <text x="620" y="170" text-anchor="middle" class="t-sub" font-size="12.5">期を超えて通年で参加できる</text>
+  <text x="620" y="192" text-anchor="middle" class="t-sub" font-size="12.5">約30人、毎月1人が企画を担う</text>
+  <line x1="172" y1="158" x2="226" y2="158" class="s-acc" stroke-width="2" marker-end="url(#ah)"/>
+  <line x1="422" y1="158" x2="476" y2="158" class="s-acc" stroke-width="2" marker-end="url(#ah)"/>
+  <text x="449" y="146" text-anchor="middle" class="t-acc" font-size="12.5">卒業</text>
+  <path d="M560 100 C 540 30, 360 30, 340 98" class="nofill s-acc" stroke-width="1.6" stroke-dasharray="5 5" marker-end="url(#ah)"/>
+  <text x="450" y="40" text-anchor="middle" class="t-deep" font-size="13">気になる人の入口として：COMMONSから8ヶ月へ</text>
+  <path d="M680 216 C 660 300, 320 310, 300 218" class="nofill s-acc" stroke-width="1.6" stroke-dasharray="5 5" marker-end="url(#ah)"/>
+  <text x="490" y="300" text-anchor="middle" class="t-deep" font-size="13">卒業生として：体験会の進行、次の期の旅、大交流会</text>
+ </svg>
+ <p class="cap">COMMONSは、入る前の人と卒業した人の両方が行き来する場所。</p>
+</div>
+
+<div class="prose">
+<p>12月には、卒業生の有志が主催する大交流会が関東と関西で開かれ、関東には約100人が集まった。運営が開いた会ではない。卒業した人たちが、次に出かける理由を自分たちでつくっている。</p>
+<p>COMMONSという名前は「共通資本」から来ている。みんなで使えるものをみんなで少しずつ増やしていく場所、という意味を込めた。メンバーに聞くと、いちばん手が止まるのは「こんなことを出して意味があるのかな」と迷うときだという。映画の感想でも、行ってみた店の話でもいい。感想をひとつ書くだけでも、ほかの誰かへのギブになる。</p>
+</div>
+</section>
+
+<!-- 12 -->
+<section id="c12">
+<p class="lbl">目指すこと</p>
+<h2><span class="n">12</span>与え合う関係が、<br>あちこちにある世の中へ</h2>
+<div class="prose">
+<p>POOLOでは、豊かさを「納得×つながり」と考えている。自分で決めたことに納得していて、それを誰かと分かち合えたときの実感のことだ。この記事で書いてきたのは、そのうちの「つながり」の側の話で、8ヶ月のあいだ、つながりはおおよそ次の順に深まっていく。</p>
+</div>
+<ol class="ladder">
+ <li><b><small>1</small>知り合う</b><span>1on1や他己紹介で、どこに住み、なぜPOOLOに来たかを知る。</span></li>
+ <li><b><small>2</small>価値観を知る</b><span>なぜ旅が好きなのか、何を大切にしたいのかを聞き合う。</span></li>
+ <li><b><small>3</small>苦楽を共にする</b><span>うまくいかなかった実験や、言葉にならない迷いを話す。</span></li>
+ <li><b><small>4</small>与え合う</b><span>見返りを考えずに、仲間の実験を手伝い、地元に招き、次の期の誰かに返す。</span></li>
+</ol>
+<p class="cap">つながりが深まる4つの段。8ヶ月で4段目まで行く人もいれば、卒業してから行く人もいる。</p>
+
+<div class="scene">
+ <p class="sh"><span class="pl">山梨県丹波山村</span><span class="dt">2026年7月</span></p>
+ <p>7月には、11期のメンバーが5月に仲間を案内した丹波山村へ僕も行った。宿に泊まれば、お土産に梅干しをもらった。93歳のおじいさんのところに寄れば、畑でとれたじゃがいもをもらった。見返りを求めずに与える人たちがいて、それが村の当たり前になっていた。純粋にギブをしてくれる人たちのコミュニティこそ、POOLOで目指したい姿だと、その週は何度も思った。</p>
+</div>
+
+<div class="prose">
+<p>与えるのは、自分が満ちてからでいいと思っている。自分のために始めた旅が、満ちた先で、訪れた土地や出会った人への贈りものに変わっていく。仏教には「自利利他」という言葉がある。自分のためになることと、人のためになることが一つにつながっている状態を指す。阿智村の実家に20人を泊めた11期のメンバーも、働いている丹波山村に仲間25人を案内したメンバーも、誰かに頼まれて与えたわけではなかった。</p>
+<p>POOLOが目指すのは、自分で決めて納得し、誰かと分かち合える人が増えていく「ご機嫌な世の中」だ。運営がコミュニティをつくろうとしなくても、一人ひとりが自分のやりたいことに本気で取り組み、仲間に声をかけ、与え合う。その結果として生まれる関係が、旅先にも職場にも地元にも、あちこちに増えていってほしい。</p>
+</div>
+</section>
+
+<!-- おわりに -->
+<section id="cq">
+<p class="lbl">おわりに</p>
+<h2>3つの問い</h2>
+<div class="prose">
+<p>最後に、読んでくれた人への問いを3つ置いておきたい。</p>
+</div>
+<ol class="qs">
+ <li><span class="qn">Q1</span><p>いま、迷いをそのまま話せる相手は、何人いますか？</p></li>
+ <li><span class="qn">Q2</span><p>最後に、誰かに「一緒にやってみない？」と声をかけたのは、いつですか？</p></li>
+ <li><span class="qn">Q3</span><p>あなたが「ここにいていい」と思える場所は、どこですか？</p></li>
+</ol>
+</section>
+
+</section>
+
+</div>
+</div>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+const mk=(tag,attrs,parent)=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent.appendChild(e);return e;};
+const hero=document.getElementById('heroNet');
+if(hero){
+ const pts=[[70,150],[170,80],[200,190],[300,130],[390,60],[420,200],[510,120],[600,180],[640,70],[730,140],[820,90],[860,200]];
+ const links=[[0,1],[0,2],[1,3],[2,3],[3,4],[3,5],[4,6],[5,6],[6,7],[6,8],[7,9],[8,9],[9,10],[9,11],[10,11],[2,5],[5,7]];
+ links.forEach(([a,b])=>mk('line',{x1:pts[a][0],y1:pts[a][1],x2:pts[b][0],y2:pts[b][1],class:'hl'},hero));
+ pts.forEach(([x,y],i)=>{mk('circle',{cx:x,cy:y,r:i%3===0?22:17,class:'hr'},hero);mk('circle',{cx:x,cy:y,r:5,class:'hn'},hero);});
+}
+const hd=document.getElementById('houseDots');
+if(hd){
+ const x0=230,gap=41;
+ for(let i=0;i<13;i++){
+  const cx=x0+i*gap;
+  mk('circle',{cx,cy:38,r:12,class:'f-band'},hd);
+  mk('line',{x1:cx,y1:52,x2:cx,y2:96,class:'s-acc','stroke-width':1.2},hd);
+  for(let j=0;j<3;j++)mk('circle',{cx:cx-11+j*11,cy:118,r:4.5,class:'f-st2'},hd);
+  for(let j=0;j<3;j++)mk('circle',{cx:cx-11+j*11,cy:184,r:4.5,class:'f-acc'},hd);
+ }
+ mk('line',{x1:x0-14,y1:150,x2:x0+12*gap+14,y2:150,class:'s-line','stroke-width':1},hd);
+}
+const pp=document.getElementById('parkPeople');
+if(pp){[[330,192],[352,206],[372,186],[400,200],[424,190],[446,206],[384,214],[414,214]].forEach(([x,y])=>mk('circle',{cx:x,cy:y,r:7,class:'f-acc'},pp));
+ [[170,96],[250,70],[560,74],[640,110],[600,300],[200,290],[520,316],[300,318]].forEach(([x,y])=>mk('circle',{cx:x,cy:y,r:6,class:'f-acc',opacity:.7},pp));}
+const tr=document.getElementById('parkTrees');
+if(tr){[[60,60],[110,48],[700,52],[740,90],[60,320],[730,320],[390,44]].forEach(([x,y])=>mk('circle',{cx:x,cy:y,r:16,class:'f-st1'},tr));}
+}
+</script>
+</body>
+</html>
